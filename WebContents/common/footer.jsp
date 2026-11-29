@@ -8,6 +8,7 @@
 				<p class="footer-title">고객센터</p>
 				<p class="footer-phone">02-000-0000</p>
 				<p>평일 10:00 - 18:00</p>
+				<p><a href="inquiry.jsp">1:1 문의하기</a></p>
 			</div>
 			<div class="footer-col">
 				<p class="footer-title">배송 안내</p>

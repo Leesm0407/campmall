@@ -116,6 +116,7 @@
 				<button type="submit" name="mode" value="cart" class="btn btn-line" ${p.soldOut ? 'disabled' : ''}>장바구니</button>
 				<button type="submit" name="mode" value="buy" class="btn btn-black" ${p.soldOut ? 'disabled' : ''}>바로 구매</button>
 			</div>
+			<p class="ask-link"><a href="inquiry.jsp?productId=${p.productId}">이 상품 문의하기</a></p>
 		</form>
 	</div>
 

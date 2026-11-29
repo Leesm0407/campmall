@@ -10,6 +10,7 @@
 	<a href="index.jsp" class="menu ${fn:endsWith(adminUri, '/admin/index.jsp') || fn:endsWith(adminUri, '/admin/') ? 'active' : ''}">관리자 홈</a>
 	<a href="productList.jsp" class="menu ${fn:contains(adminUri, '/admin/product') ? 'active' : ''}">상품 관리</a>
 	<a href="orderList.jsp" class="menu ${fn:contains(adminUri, '/admin/order') ? 'active' : ''}">주문 관리</a>
+	<a href="inquiry.jsp" class="menu ${fn:contains(adminUri, '/admin/inquiry') ? 'active' : ''}">1:1 문의<c:if test="${applicationScope.chatWaiting > 0}"><span class="menu-count">${applicationScope.chatWaiting}</span></c:if></a>
 	<a href="userList.jsp" class="menu ${fn:contains(adminUri, '/admin/user') ? 'active' : ''}">회원 관리</a>
 	<a href="aiReport.jsp" class="menu ${fn:contains(adminUri, '/admin/ai') ? 'active' : ''}">AI 매출 분석</a>
 	<a href="../index.jsp" class="menu to-user">쇼핑몰 화면 보기</a>

@@ -28,6 +28,7 @@
 						<a href="logout.jsp">로그아웃</a>
 					</c:otherwise>
 				</c:choose>
+				<a href="inquiry.jsp">1:1 문의</a>
 				<a href="cart.jsp" class="cart-link">장바구니 <span class="cart-count">${fn:length(sessionScope.CART)}</span></a>
 			</div>
 		</div>
