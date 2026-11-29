@@ -6,13 +6,10 @@
 <%-- 관리자 화면 왼쪽 메뉴 : 각 관리자 화면에서 include --%>
 <c:set var="adminUri" value="${pageContext.request.requestURI}"/>
 <nav class="admin-nav" aria-label="관리자 메뉴">
-	<a href="index.jsp" class="admin-brand">
-		<span class="mark"><img src="../images/logo-mark.png" alt=""></span>
-		모닥 관리자
-	</a>
+	<a href="index.jsp" class="admin-brand"><b>MODAK</b><span>관리자</span></a>
 	<a href="index.jsp" class="menu ${fn:endsWith(adminUri, '/admin/index.jsp') || fn:endsWith(adminUri, '/admin/') ? 'active' : ''}">관리자 홈</a>
 	<a href="productList.jsp" class="menu ${fn:contains(adminUri, '/admin/product') ? 'active' : ''}">상품 관리</a>
 	<a href="orderList.jsp" class="menu ${fn:contains(adminUri, '/admin/order') ? 'active' : ''}">주문 관리</a>
 	<a href="userList.jsp" class="menu ${fn:contains(adminUri, '/admin/user') ? 'active' : ''}">회원 관리</a>
-	<a href="../index.jsp" class="menu to-user">사용자 화면으로 →</a>
+	<a href="../index.jsp" class="menu to-user">쇼핑몰 화면 보기</a>
 </nav>

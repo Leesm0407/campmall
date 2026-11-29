@@ -14,32 +14,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>로그인 | 모닥</title>
 <link rel="icon" type="image/png" href="images/logo-mark.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261123">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="css/style.css?v=20261129">
 </head>
 <body>
 <%@ include file="common/header.jsp" %>
 
 <%-- 로그인 폼 - CHAPTER10/loginForm.jsp 방식 (userId, password를 login.jsp로) --%>
 <main class="auth-wrap">
-	<form class="auth-card" name="form1" method="post" action="login.jsp" onsubmit="return checkLogin(this)">
-		<input type="hidden" name="returnUrl" value="<c:out value="${param.returnUrl}"/>">
-		<div class="auth-title">
-			<h1>로그인</h1>
-			<p>주문하려면 로그인해 주세요.</p>
-		</div>
-		<div class="field">
-			<label for="idfield">아이디</label>
-			<input type="text" name="userId" id="idfield" class="input" autocomplete="username">
-		</div>
-		<div class="field">
-			<label for="pwfield">비밀번호</label>
-			<input type="password" name="password" id="pwfield" class="input" autocomplete="current-password">
-		</div>
-		<button type="submit" class="btn btn-forest btn-lg btn-block">로그인</button>
-		<p class="auth-foot">아직 회원이 아니세요? <a href="registerForm.jsp">회원가입</a></p>
-		<p class="auth-note">관리자 계정으로 로그인하면 관리자 화면으로 이동해요.</p>
-	</form>
+	<div class="auth-box">
+		<h1>로그인</h1>
+		<form name="form1" method="post" action="login.jsp" onsubmit="return checkLogin(this)">
+			<input type="hidden" name="returnUrl" value="<c:out value="${param.returnUrl}"/>">
+			<div class="auth-fields">
+				<label for="idfield" class="sr-only">아이디</label>
+				<input type="text" name="userId" id="idfield" class="input" placeholder="아이디" autocomplete="username">
+				<label for="pwfield" class="sr-only">비밀번호</label>
+				<input type="password" name="password" id="pwfield" class="input" placeholder="비밀번호" autocomplete="current-password">
+			</div>
+			<button type="submit" class="btn btn-black btn-block btn-submit">로그인</button>
+		</form>
+		<p class="auth-note">관리자 계정으로 로그인하면 관리자 화면으로 이동합니다.</p>
+		<div class="auth-divider"></div>
+		<p class="auth-foot">아직 회원이 아니신가요?</p>
+		<a href="registerForm.jsp" class="btn btn-block btn-join">회원가입</a>
+	</div>
 </main>
 
 <%@ include file="common/footer.jsp" %>

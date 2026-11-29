@@ -12,13 +12,13 @@
    - 페이지 안의 링크는 모두 .html 끼리 연결되어 있어서 클릭하며 둘러볼 수 있습니다.
 
 [화면 파일]
-  index.html                 메인 (배너, 카테고리, 인기 상품, 주문 방법)
+  index.html                 메인 (배너, 혜택 안내, 카테고리, BEST 상품, 기획전 배너)
   productList.html           전체 상품 목록
   productList_tent.html      카테고리별 목록 예시 (텐트·타프)
   productDetail.html         상품 상세 / 구매
   cart.html                  장바구니
   orderForm.html             주문서 작성
-  myOrder.html               주문 내역
+  myOrder.html               주문 내역 (주문 완료 안내 포함)
   orderDetail.html           주문 상세
   loginForm.html             로그인
   registerForm.html          회원가입
@@ -36,11 +36,13 @@
   images\banner-original.jpg  메인 배너 원본 사진 (1198x671, 자르기 전)
   images\products\*.png       상품 사진 (800x500, 가로:세로 16:10)
   images\icons\*.png          카테고리·안내 아이콘
-  images\admin-nav-bg.png     관리자 왼쪽 메뉴 배경색 (세로 반복)
+  images\admin-nav-bg.png     관리자 왼쪽 메뉴 배경색 (220x8, #1C1C1C, 세로 반복)
 
 [스타일]  css\design.css
   - 원래 사이트(css\style.css)와 같은 디자인을 Dreamweaver CS6에서도 보이도록
     float 방식으로 다시 작성한 파일입니다. 색상표는 파일 맨 위 주석 참고.
+  - 글꼴은 Pretendard (인터넷 연결 시). 디자인 보기에서는 맑은 고딕으로 보일 수 있습니다.
+  - BEST 순위 숫자와 SOLD OUT 글자는 디자인 보기에서도 보이도록 실제 글자(<span>)로 넣었습니다.
 
 [주의]
   - 이 폴더는 "디자인 확인·수정용"입니다. 상품·주문 내용은 예시 데이터이고,

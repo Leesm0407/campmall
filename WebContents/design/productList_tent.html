@@ -6,35 +6,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>텐트·타프 | 모닥</title>
 <link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <link rel="stylesheet" href="css/design.css">
 </head>
 <body>
 <header class="site-header">
-	<div class="header-inner">
-		<a href="index.html" class="logo" aria-label="모닥 처음 화면">
-			<img src="images/logo-mark.png" alt="" width="44" height="44">
-			<span class="logo-text"><b>모닥</b><small>MODAK</small></span>
-		</a>
-		<nav class="main-nav" aria-label="주 메뉴">
+	<div class="header-top">
+		<div class="header-inner">
+			<a href="index.html" class="logo" aria-label="모닥 처음 화면">
+				<img src="images/logo-mark.png" alt="">
+				<span class="logo-text"><b>모닥</b><small>MODAK</small></span>
+			</a>
+			<div class="header-actions">
+						<a href="loginForm.html">로그인</a>
+						<a href="registerForm.html">회원가입</a>
+				<a href="cart.html" class="cart-link">장바구니 <span class="cart-count">0</span></a>
+			</div>
+		</div>
+	</div>
+	<nav class="main-nav" aria-label="주 메뉴">
+		<div class="header-inner">
 			<a href="productList_tent.html" class="active">텐트·타프</a>
 			<a href="productList.html" class="">침낭·매트</a>
 			<a href="productList.html" class="">캠핑 가구</a>
 			<a href="productList.html" class="">버너·조리</a>
 			<a href="productList.html" class="">랜턴·조명</a>
-			<a href="myOrder.html" class="">주문 내역</a>
-		</nav>
-		<div class="header-actions">
-			<a href="cart.html" class="btn btn-gray cart-link">장바구니 <span class="cart-count">0</span></a>
-					<a href="loginForm.html" class="btn btn-outline">로그인</a>
-					<a href="registerForm.html" class="btn btn-forest">회원가입</a>
+			<a href="myOrder.html" class="nav-orders">주문 내역</a>
 		</div>
-	</div>
+	</nav>
 </header>
 <main class="site-main">
 <div class="page">
-	<div class="page-head">
+	<div class="page-head center">
 		<h1>텐트·타프</h1>
-		<p>마음에 드는 장비를 담고, 장바구니에서 한 번에 주문하세요.</p>
 	</div>
 	<nav class="tabs" aria-label="카테고리">
 		<a href="productList.html" class="">전체</a>
@@ -45,7 +49,7 @@
 		<a href="productList.html" class="">랜턴·조명</a>
 	</nav>
 	<div class="list-info">
-		<span>총 3개</span>
+		<span>총 <b>3</b>개</span>
 		<nav class="sort-links" aria-label="정렬">
 			<a href="productList_tent.html" class="active">기본순</a>
 			<a href="productList_tent.html" class="">인기순</a>
@@ -53,10 +57,10 @@
 			<a href="productList_tent.html" class="">높은 가격순</a>
 		</nav>
 	</div>
-	<div class="grid-3 product-grid">
-<div class="product-card ">
-	<a href="productDetail.html" class="product-photo ">
-		<img src="images/products/tent-dome.png" alt="솔바람 패밀리 돔 텐트 4~5인" width="800" height="500">
+	<div class="product-grid">
+<div class="product-card">
+	<a href="productDetail.html" class="product-photo">
+		<img src="images/products/tent-dome.png" alt="솔바람 패밀리 돔 텐트 4~5인">
 		<span class="no-photo"><img src="images/icons/no-photo.png" width="56" height="56" alt=""><span>사진 준비 중</span></span>
 		<span class="photo-badges">
 		</span>
@@ -75,9 +79,9 @@
 		</div>
 	</div>
 </div>
-<div class="product-card ">
-	<a href="productDetail.html" class="product-photo ">
-		<img src="images/products/tarp-recta.png" alt="솔바람 렉타 타프 L" width="800" height="500">
+<div class="product-card">
+	<a href="productDetail.html" class="product-photo">
+		<img src="images/products/tarp-recta.png" alt="솔바람 렉타 타프 L">
 		<span class="no-photo"><img src="images/icons/no-photo.png" width="56" height="56" alt=""><span>사진 준비 중</span></span>
 		<span class="photo-badges">
 		</span>
@@ -96,9 +100,9 @@
 		</div>
 	</div>
 </div>
-<div class="product-card ">
-	<a href="productDetail.html" class="product-photo ">
-		<img src="images/products/tent-backpack.png" alt="들풀 원터치 백패킹 텐트 2인" width="800" height="500">
+<div class="product-card">
+	<a href="productDetail.html" class="product-photo">
+		<img src="images/products/tent-backpack.png" alt="들풀 원터치 백패킹 텐트 2인">
 		<span class="no-photo"><img src="images/icons/no-photo.png" width="56" height="56" alt=""><span>사진 준비 중</span></span>
 		<span class="photo-badges">
 			<span class="badge-stock low">품절 임박</span>
@@ -123,9 +127,22 @@
 </main>
 <footer class="site-footer">
 	<div class="footer-inner">
-		<span class="footer-brand">모닥 MODAK</span>
-		<span>고객센터 02-000-0000 · 평일 10:00~18:00 · 5만 원 이상 무료배송</span>
-		<span>웹프로그래밍응용 텀프로젝트 · 상품명·브랜드·사진은 모두 가상의 예시</span>
+		<div class="footer-top">
+			<p class="footer-brand">모닥 MODAK</p>
+			<div class="footer-col">
+				<p class="footer-title">고객센터</p>
+				<p class="footer-phone">02-000-0000</p>
+				<p>평일 10:00 - 18:00</p>
+			</div>
+			<div class="footer-col">
+				<p class="footer-title">배송 안내</p>
+				<p>5만원 이상 무료배송 (5만원 미만 3,000원)<br>평일 오후 2시 이전 주문 당일 출고</p>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>웹프로그래밍응용 텀프로젝트<span class="bar">|</span>팀장 오민석, 팀원 이성민</p>
+			<p class="footer-note">상품명과 브랜드는 가상의 예시이며, 사진은 수업 시연용 참고 이미지입니다.</p>
+		</div>
 	</div>
 </footer>
 </body>

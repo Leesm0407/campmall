@@ -39,17 +39,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${empty category ? '전체 상품' : category} | 모닥</title>
 <link rel="icon" type="image/png" href="images/logo-mark.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261123">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="css/style.css?v=20261129">
 </head>
 <body>
 <%@ include file="common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
-	<div class="page-head">
+	<div class="page-head center">
 		<h1>${empty category ? '전체 상품' : category}</h1>
-		<p>마음에 드는 장비를 담고, 장바구니에서 한 번에 주문하세요.</p>
 	</div>
 
 	<nav class="tabs" aria-label="카테고리">
@@ -62,7 +61,7 @@
 	</nav>
 
 	<div class="list-info">
-		<span>총 ${list.size()}개</span>
+		<span>총 <b>${list.size()}</b>개</span>
 		<nav class="sort-links" aria-label="정렬">
 			<c:forEach var="s" items="${sorts}">
 			<c:url var="sortUrl" value="productList.jsp"><c:if test="${not empty category}"><c:param name="category" value="${category}"/></c:if><c:if test="${not empty s[0]}"><c:param name="sort" value="${s[0]}"/></c:if></c:url>
@@ -73,12 +72,12 @@
 
 	<c:if test="${empty list}">
 	<div class="empty-box">
-		<p>등록된 상품이 없어요.</p>
-		<a href="productList.jsp" class="btn btn-gray">전체 상품 보기</a>
+		<p>등록된 상품이 없습니다.</p>
+		<a href="productList.jsp" class="btn">전체 상품 보기</a>
 	</div>
 	</c:if>
 
-	<div class="grid-3 product-grid">
+	<div class="product-grid">
 		<c:forEach var="p" items="${list}">
 		<%@ include file="common/productCard.jsp" %>
 		</c:forEach>

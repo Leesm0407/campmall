@@ -49,44 +49,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>장바구니 | 모닥</title>
 <link rel="icon" type="image/png" href="images/logo-mark.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261123">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="css/style.css?v=20261129">
 </head>
 <body>
 <%@ include file="common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
-	<div class="page-head">
+	<div class="page-title">
 		<h1>장바구니</h1>
-		<p>수량을 바꾸거나 삭제한 뒤 주문하세요. 가격과 재고는 지금 기준으로 다시 계산돼요.</p>
+		<ol class="steps" aria-label="주문 단계">
+			<li class="on">01 장바구니</li>
+			<li>02 주문서 작성</li>
+			<li>03 주문 완료</li>
+		</ol>
 	</div>
 
 	<c:choose>
 	<c:when test="${empty cart}">
 	<div class="empty-box">
-		<p>장바구니가 비어 있어요.</p>
-		<a href="productList.jsp" class="btn btn-forest">상품 보러 가기</a>
+		<p>장바구니에 담긴 상품이 없습니다.</p>
+		<a href="productList.jsp" class="btn">쇼핑 계속하기</a>
 	</div>
 	</c:when>
 	<c:otherwise>
-	<div class="cart-wrap">
-		<section class="cart-list" aria-label="담은 상품">
+	<div class="table-scroll">
+	<table class="cart-table">
+		<thead>
+			<tr>
+				<th scope="col" class="col-info">상품 정보</th>
+				<th scope="col" class="col-qty">수량</th>
+				<th scope="col" class="col-sub">구매 금액</th>
+				<th scope="col" class="col-del">삭제</th>
+			</tr>
+		</thead>
+		<tbody>
 			<c:forEach var="item" items="${cart}">
-			<div class="cart-item">
-				<a href="productDetail.jsp?productId=${item.productId}" class="product-photo ${empty item.image ? 'empty' : ''}">
-					<c:if test="${not empty item.image}">
-					<img src="images/products/${item.image}" alt="" onerror="this.parentNode.classList.add('empty')">
-					</c:if>
-					<span class="no-photo"><img src="images/icons/no-photo.svg" width="32" height="32" alt=""></span>
-				</a>
-				<div class="cart-info">
-					<h2><a href="productDetail.jsp?productId=${item.productId}"><c:out value="${item.name}"/></a></h2>
-					<span class="muted"><fmt:formatNumber value="${item.price}" pattern="#,###"/>원</span>
-					<c:if test="${item.stock == 0}"><span class="warn-text">품절된 상품이에요. 삭제한 뒤 주문해 주세요.</span></c:if>
-					<c:if test="${item.stock > 0 && item.overStock}"><span class="warn-text">재고가 ${item.stock}개 남았어요. 수량을 줄여 주세요.</span></c:if>
-				</div>
-				<div class="cart-actions">
+			<tr>
+				<td class="col-info">
+					<div class="cart-product">
+						<a href="productDetail.jsp?productId=${item.productId}" class="product-photo ${empty item.image ? 'empty' : ''}">
+							<c:if test="${not empty item.image}">
+							<img src="images/products/${item.image}" alt="" onerror="this.parentNode.classList.add('empty')">
+							</c:if>
+							<span class="no-photo"><img src="images/icons/no-photo.svg" width="32" height="32" alt=""></span>
+						</a>
+						<div class="cart-info">
+							<a href="productDetail.jsp?productId=${item.productId}" class="cart-name"><c:out value="${item.name}"/></a>
+							<span class="muted"><fmt:formatNumber value="${item.price}" pattern="#,###"/>원</span>
+							<c:if test="${item.stock == 0}"><span class="warn-text">품절된 상품입니다. 삭제 후 주문해 주세요.</span></c:if>
+							<c:if test="${item.stock > 0 && item.overStock}"><span class="warn-text">재고 ${item.stock}개 남음. 수량을 줄여 주세요.</span></c:if>
+						</div>
+					</div>
+				</td>
+				<td class="col-qty">
 					<c:if test="${item.stock > 0}">
 					<form action="cartUpdate.jsp" method="post">
 						<input type="hidden" name="productId" value="${item.productId}">
@@ -96,40 +113,44 @@
 							</c:forEach>
 							<c:if test="${item.overStock}"><option value="${item.amount}" selected>${item.amount}개</option></c:if>
 						</select>
-						<noscript><button type="submit" class="btn btn-gray">변경</button></noscript>
+						<noscript><button type="submit" class="btn btn-sm">변경</button></noscript>
 					</form>
 					</c:if>
-					<span class="cart-sub"><fmt:formatNumber value="${item.subtotal}" pattern="#,###"/>원</span>
+				</td>
+				<td class="col-sub"><fmt:formatNumber value="${item.subtotal}" pattern="#,###"/>원</td>
+				<td class="col-del">
 					<form action="cartDelete.jsp" method="post">
 						<input type="hidden" name="productId" value="${item.productId}">
-						<button type="submit" class="btn btn-gray" aria-label="<c:out value="${item.name}"/> 삭제">삭제</button>
+						<button type="submit" class="btn btn-sm" aria-label="<c:out value="${item.name}"/> 삭제">삭제</button>
 					</form>
-				</div>
-			</div>
+				</td>
+			</tr>
 			</c:forEach>
-		</section>
+		</tbody>
+	</table>
+	</div>
 
-		<aside class="summary-box" aria-label="결제 예정 금액">
-			<h2>결제 예정 금액</h2>
-			<div class="price-rows">
-				<div class="price-row"><span class="label">상품 합계</span><span id="itemTotal"><fmt:formatNumber value="${itemTotal}" pattern="#,##0"/>원</span></div>
-				<div class="price-row"><span class="label">배송비</span><span id="deliveryFee">${deliveryFee == 0 ? '무료' : ''}<c:if test="${deliveryFee > 0}"><fmt:formatNumber value="${deliveryFee}" pattern="#,###"/>원</c:if></span></div>
-				<div class="price-row total"><span class="label">결제 금액</span><span class="value" id="orderTotal"><fmt:formatNumber value="${total}" pattern="#,##0"/>원</span></div>
-			</div>
-			<c:choose>
-				<c:when test="${needMore > 0}"><p class="free-note"><fmt:formatNumber value="${needMore}" pattern="#,###"/>원 더 담으면 무료배송이에요.</p></c:when>
-				<c:otherwise><p class="free-note">무료배송 조건(5만 원 이상)을 채웠어요.</p></c:otherwise>
-			</c:choose>
-			<c:choose>
-				<c:when test="${stockProblem}">
-				<button type="button" class="btn btn-lg btn-block" disabled>재고를 확인해 주세요</button>
-				</c:when>
-				<c:otherwise>
-				<a href="orderForm.jsp" class="btn btn-orange btn-lg btn-block">${empty sessionScope.LOGIN ? '로그인하고 주문하기' : '주문하기'}</a>
-				</c:otherwise>
-			</c:choose>
-			<a href="productList.jsp" class="btn btn-gray btn-block">계속 쇼핑하기</a>
-		</aside>
+	<div class="sum-bar" aria-label="결제 예정 금액">
+		<div class="sum-item"><span class="label">상품 합계</span><span class="num" id="itemTotal"><fmt:formatNumber value="${itemTotal}" pattern="#,##0"/>원</span></div>
+		<span class="sum-op" aria-hidden="true">+</span>
+		<div class="sum-item"><span class="label">배송비</span><span class="num" id="deliveryFee">${deliveryFee == 0 ? '무료' : ''}<c:if test="${deliveryFee > 0}"><fmt:formatNumber value="${deliveryFee}" pattern="#,###"/>원</c:if></span></div>
+		<span class="sum-op" aria-hidden="true">=</span>
+		<div class="sum-item total"><span class="label">결제 예정 금액</span><span class="num" id="orderTotal"><fmt:formatNumber value="${total}" pattern="#,##0"/>원</span></div>
+	</div>
+	<c:choose>
+		<c:when test="${needMore > 0}"><p class="free-note"><fmt:formatNumber value="${needMore}" pattern="#,###"/>원 더 담으면 무료배송</p></c:when>
+		<c:otherwise><p class="free-note">무료배송 조건(5만원 이상) 충족</p></c:otherwise>
+	</c:choose>
+	<div class="btn-row">
+		<a href="productList.jsp" class="btn btn-lg">계속 쇼핑하기</a>
+		<c:choose>
+			<c:when test="${stockProblem}">
+			<button type="button" class="btn btn-lg" disabled>재고 확인 필요</button>
+			</c:when>
+			<c:otherwise>
+			<a href="orderForm.jsp" class="btn btn-black btn-lg">${empty sessionScope.LOGIN ? '로그인하고 주문하기' : '주문하기'}</a>
+			</c:otherwise>
+		</c:choose>
 	</div>
 	</c:otherwise>
 	</c:choose>

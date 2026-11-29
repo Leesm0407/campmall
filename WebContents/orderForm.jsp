@@ -70,58 +70,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주문서 작성 | 모닥</title>
 <link rel="icon" type="image/png" href="images/logo-mark.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261123">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="css/style.css?v=20261129">
 </head>
 <body>
 <%@ include file="common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
-	<div class="page-head">
+	<div class="page-title">
 		<h1>주문서 작성</h1>
-		<p>배송 받을 곳을 적어 주세요. 이 사이트는 결제 연동 없이 주문만 접수돼요.</p>
+		<ol class="steps" aria-label="주문 단계">
+			<li>01 장바구니</li>
+			<li class="on">02 주문서 작성</li>
+			<li>03 주문 완료</li>
+		</ol>
 	</div>
 
 	<form class="order-wrap" name="orderForm" action="order.jsp" method="post" onsubmit="return checkOrder(this)">
 		<input type="hidden" name="token" value="${token}">
-		<section class="order-form">
-			<div class="info-card">
-				<h2 class="sub-title">배송 정보</h2>
-				<div class="field">
-					<label for="receiver">받는 사람</label>
-					<input type="text" id="receiver" name="receiver" class="input" maxlength="30" value="<c:out value="${user.name}"/>" autocomplete="name">
-				</div>
-				<div class="field">
-					<label for="phone">전화번호</label>
-					<input type="tel" id="phone" name="phone" class="input" maxlength="13" placeholder="010-1234-5678" value="<c:out value="${user.phone}"/>" autocomplete="tel">
-				</div>
-				<div class="field">
-					<label for="address">주소</label>
-					<input type="text" id="address" name="address" class="input" maxlength="200" placeholder="도로명 주소와 상세 주소" autocomplete="street-address">
-				</div>
-				<div class="field">
-					<label for="memo">요청사항 <span class="muted">(선택)</span></label>
-					<input type="text" id="memo" name="memo" class="input" maxlength="200" placeholder="예) 문 앞에 놓아 주세요.">
-				</div>
+		<section class="order-section">
+			<h2 class="sub-title">주문 상품 <span class="count">${cart.size()}개</span></h2>
+			<div class="table-scroll">
+			<table class="cart-table order-items">
+				<thead>
+					<tr>
+						<th scope="col" class="col-info">상품 정보</th>
+						<th scope="col" class="col-qty">수량</th>
+						<th scope="col" class="col-sub">구매 금액</th>
+					</tr>
+				</thead>
+				<tbody>
+					<c:forEach var="item" items="${cart}">
+					<tr>
+						<td class="col-info">
+							<div class="cart-product">
+								<span class="product-photo ${empty item.image ? 'empty' : ''}">
+									<c:if test="${not empty item.image}">
+									<img src="images/products/${item.image}" alt="" onerror="this.parentNode.classList.add('empty')">
+									</c:if>
+									<span class="no-photo"></span>
+								</span>
+								<span class="cart-name"><c:out value="${item.name}"/></span>
+							</div>
+						</td>
+						<td class="col-qty">${item.amount}개</td>
+						<td class="col-sub"><fmt:formatNumber value="${item.subtotal}" pattern="#,###"/>원</td>
+					</tr>
+					</c:forEach>
+				</tbody>
+			</table>
 			</div>
 		</section>
 
-		<aside class="summary-box" aria-label="주문 상품과 금액">
-			<h2>주문 상품 ${cart.size()}개</h2>
-			<div class="mini-items">
-				<c:forEach var="item" items="${cart}">
-				<div class="mini-item"><span><c:out value="${item.name}"/> x ${item.amount}</span><span><fmt:formatNumber value="${item.subtotal}" pattern="#,###"/>원</span></div>
-				</c:forEach>
+		<section class="order-section">
+			<div class="sub-head">
+				<h2 class="sub-title">배송 정보</h2>
+				<span class="req-note"><span class="req">*</span> 필수 입력</span>
 			</div>
-			<div class="price-rows">
-				<div class="price-row"><span class="label">상품 합계</span><span><fmt:formatNumber value="${itemTotal}" pattern="#,###"/>원</span></div>
-				<div class="price-row"><span class="label">배송비</span><span>${deliveryFee == 0 ? '무료' : ''}<c:if test="${deliveryFee > 0}"><fmt:formatNumber value="${deliveryFee}" pattern="#,###"/>원</c:if></span></div>
-				<div class="price-row total"><span class="label">결제 금액</span><span class="value"><fmt:formatNumber value="${total}" pattern="#,###"/>원</span></div>
-			</div>
-			<button type="submit" name="ok" class="btn btn-orange btn-lg btn-block"><fmt:formatNumber value="${total}" pattern="#,###"/>원 주문하기</button>
-			<a href="cart.jsp" class="btn btn-gray btn-block">장바구니로 돌아가기</a>
-		</aside>
+			<table class="form-table">
+				<tr>
+					<th scope="row"><label for="receiver">받는 사람</label> <span class="req">*</span></th>
+					<td><input type="text" id="receiver" name="receiver" class="input w-md" maxlength="30" value="<c:out value="${user.name}"/>" autocomplete="name"></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="phone">전화번호</label> <span class="req">*</span></th>
+					<td><input type="tel" id="phone" name="phone" class="input w-md" maxlength="13" placeholder="010-1234-5678" value="<c:out value="${user.phone}"/>" autocomplete="tel"></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="address">주소</label> <span class="req">*</span></th>
+					<td><input type="text" id="address" name="address" class="input" maxlength="200" placeholder="도로명 주소와 상세 주소" autocomplete="street-address"></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="memo">요청사항</label> <span class="muted">(선택)</span></th>
+					<td><input type="text" id="memo" name="memo" class="input" maxlength="200" placeholder="예) 문 앞에 놓아 주세요."></td>
+				</tr>
+			</table>
+		</section>
+
+		<section class="order-section">
+			<h2 class="sub-title">결제 정보</h2>
+			<table class="form-table">
+				<tr><th scope="row">상품 합계</th><td><fmt:formatNumber value="${itemTotal}" pattern="#,###"/>원</td></tr>
+				<tr><th scope="row">배송비</th><td>${deliveryFee == 0 ? '무료' : ''}<c:if test="${deliveryFee > 0}"><fmt:formatNumber value="${deliveryFee}" pattern="#,###"/>원</c:if></td></tr>
+				<tr class="total"><th scope="row">최종 결제 금액</th><td><fmt:formatNumber value="${total}" pattern="#,###"/>원</td></tr>
+			</table>
+			<p class="form-note">결제 연동 없이 주문만 접수됩니다.</p>
+		</section>
+
+		<div class="btn-row">
+			<a href="cart.jsp" class="btn btn-lg">장바구니로 돌아가기</a>
+			<button type="submit" name="ok" class="btn btn-black btn-lg btn-wide"><fmt:formatNumber value="${total}" pattern="#,###"/>원 주문하기</button>
+		</div>
 	</form>
 </div>
 </main>

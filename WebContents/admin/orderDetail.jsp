@@ -40,31 +40,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주문 상세 | 모닥</title>
 <link rel="icon" type="image/png" href="../images/logo-mark.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../css/style.css?v=20261123">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="../css/style.css?v=20261129">
 </head>
 <body class="admin-body">
 <%@ include file="sidebar.jsp" %>
 
 <main class="admin-main">
 	<div class="admin-top">
-		<div>
-			<h1>주문 O-<fmt:formatNumber value="${o.purchaseId}" pattern="0000"/> <span class="status" data-status="${o.status}">${o.status}</span></h1>
-			<p><fmt:formatDate value="${o.purchaseDate}" pattern="yyyy-MM-dd HH:mm"/> · <c:out value="${o.userName}"/> (${o.userId})</p>
-		</div>
+		<h1>주문 상세</h1>
 		<div class="admin-user">
-			<a href="orderList.jsp" class="btn btn-gray">← 주문 목록</a>
+			<a href="orderList.jsp" class="btn">주문 목록</a>
 		</div>
 	</div>
 
-	<div class="table-card">
-		<table class="data-table compact">
+	<div class="admin-content">
+		<h2 class="admin-h2">주문 정보</h2>
+		<table class="grid-table view-table">
+			<tr>
+				<th scope="row">주문 번호</th>
+				<td class="strong">O-<fmt:formatNumber value="${o.purchaseId}" pattern="0000"/></td>
+				<th scope="row">주문일</th>
+				<td><fmt:formatDate value="${o.purchaseDate}" pattern="yyyy-MM-dd HH:mm"/></td>
+			</tr>
+			<tr>
+				<th scope="row">주문자</th>
+				<td><c:out value="${o.userName}"/> <span class="small-id">(${o.userId})</span></td>
+				<th scope="row">상태</th>
+				<td><span class="status" data-status="${o.status}">${o.status}</span></td>
+			</tr>
+		</table>
+
+		<h2 class="admin-h2">주문 상품</h2>
+		<div class="table-scroll">
+		<table class="grid-table mid">
 			<thead>
 				<tr>
 					<th scope="col">상품</th>
-					<th scope="col" class="right">주문 당시 가격</th>
-					<th scope="col" class="right">수량</th>
-					<th scope="col" class="right">금액</th>
+					<th scope="col">주문 당시 가격</th>
+					<th scope="col">수량</th>
+					<th scope="col">금액</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -79,48 +94,49 @@
 							<span class="strong"><c:out value="${item.name}"/></span>
 						</div>
 					</td>
-					<td class="right"><fmt:formatNumber value="${item.price}" pattern="#,###"/>원</td>
-					<td class="right">${item.amount}개</td>
-					<td class="right strong"><fmt:formatNumber value="${item.subtotal}" pattern="#,###"/>원</td>
+					<td class="right nowrap"><fmt:formatNumber value="${item.price}" pattern="#,###"/>원</td>
+					<td class="nowrap">${item.amount}개</td>
+					<td class="right nowrap strong"><fmt:formatNumber value="${item.subtotal}" pattern="#,###"/>원</td>
 				</tr>
 				</c:forEach>
 			</tbody>
 		</table>
-	</div>
+		</div>
 
-	<div class="two-col">
-		<div class="info-card">
-			<h2 class="sub-title">배송 정보</h2>
-			<div class="info-rows">
-				<div class="price-row"><span class="label">받는 사람</span><span><c:out value="${o.receiver}"/></span></div>
-				<div class="price-row"><span class="label">전화번호</span><span><c:out value="${o.phone}"/></span></div>
-				<div class="price-row"><span class="label">주소</span><span><c:out value="${o.address}"/></span></div>
-				<div class="price-row"><span class="label">요청사항</span><span><c:out value="${empty o.memo ? '-' : o.memo}"/></span></div>
-			</div>
-		</div>
-		<div class="info-card">
-			<h2 class="sub-title">금액 · 상태</h2>
-			<div class="price-rows">
-				<div class="price-row"><span class="label">상품 합계</span><span><fmt:formatNumber value="${o.itemTotal}" pattern="#,###"/>원</span></div>
-				<div class="price-row"><span class="label">배송비</span><span>${o.deliveryFee == 0 ? '무료' : ''}<c:if test="${o.deliveryFee > 0}"><fmt:formatNumber value="${o.deliveryFee}" pattern="#,###"/>원</c:if></span></div>
-				<div class="price-row total"><span class="label">결제 금액</span><span class="value"><fmt:formatNumber value="${o.total}" pattern="#,###"/>원</span></div>
-			</div>
-			<c:choose>
-			<c:when test="${o.status == '취소'}"><p class="notice out">취소된 주문이라 상태를 바꿀 수 없어요.</p></c:when>
-			<c:otherwise>
-			<form action="orderUpdate.jsp" method="post" class="status-form" onsubmit="return this.status.value != '취소' || confirm('주문을 취소하고 재고를 되돌릴까요?');">
-				<input type="hidden" name="purchaseId" value="${o.purchaseId}">
-				<input type="hidden" name="from" value="detail">
-				<select name="status" class="select" aria-label="상태 변경" style="flex: 1;">
-					<c:forEach var="s" items="${statuses}">
-					<option ${o.status == s ? 'selected' : ''}>${s}</option>
-					</c:forEach>
-				</select>
-				<button type="submit" class="btn btn-forest">상태 저장</button>
-			</form>
-			</c:otherwise>
-			</c:choose>
-		</div>
+		<h2 class="admin-h2">배송 정보</h2>
+		<table class="grid-table view-table">
+			<tr><th scope="row">받는 사람</th><td><c:out value="${o.receiver}"/></td></tr>
+			<tr><th scope="row">전화번호</th><td><c:out value="${o.phone}"/></td></tr>
+			<tr><th scope="row">주소</th><td><c:out value="${o.address}"/></td></tr>
+			<tr><th scope="row">요청사항</th><td><c:out value="${empty o.memo ? '-' : o.memo}"/></td></tr>
+		</table>
+
+		<h2 class="admin-h2">결제 및 상태</h2>
+		<table class="grid-table view-table">
+			<tr><th scope="row">상품 합계</th><td><fmt:formatNumber value="${o.itemTotal}" pattern="#,###"/>원</td></tr>
+			<tr><th scope="row">배송비</th><td>${o.deliveryFee == 0 ? '무료' : ''}<c:if test="${o.deliveryFee > 0}"><fmt:formatNumber value="${o.deliveryFee}" pattern="#,###"/>원</c:if></td></tr>
+			<tr class="total"><th scope="row">결제 금액</th><td><fmt:formatNumber value="${o.total}" pattern="#,###"/>원</td></tr>
+			<tr>
+				<th scope="row">상태 변경</th>
+				<td>
+					<c:choose>
+					<c:when test="${o.status == '취소'}"><span class="stock-warn">취소된 주문은 상태를 바꿀 수 없습니다.</span></c:when>
+					<c:otherwise>
+					<form action="orderUpdate.jsp" method="post" class="status-form" onsubmit="return this.status.value != '취소' || confirm('주문을 취소하고 재고를 되돌릴까요?');">
+						<input type="hidden" name="purchaseId" value="${o.purchaseId}">
+						<input type="hidden" name="from" value="detail">
+						<select name="status" class="select" aria-label="상태 변경">
+							<c:forEach var="s" items="${statuses}">
+							<option ${o.status == s ? 'selected' : ''}>${s}</option>
+							</c:forEach>
+						</select>
+						<button type="submit" class="btn btn-dark">상태 저장</button>
+					</form>
+					</c:otherwise>
+					</c:choose>
+				</td>
+			</tr>
+		</table>
 	</div>
 </main>
 </body>

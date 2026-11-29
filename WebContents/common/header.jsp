@@ -8,33 +8,37 @@
 <c:set var="onList" value="${fn:endsWith(headerUri, 'productList.jsp')}"/>
 <c:set var="navCategories" value="<%=my.model.Product.CATEGORIES%>"/>
 <header class="site-header">
-	<div class="header-inner">
-		<a href="index.jsp" class="logo" aria-label="모닥 처음 화면">
-			<img src="images/logo-mark.png" alt="">
-			<span class="logo-text"><b>모닥</b><small>MODAK</small></span>
-		</a>
-		<nav class="main-nav" aria-label="주 메뉴">
+	<div class="header-top">
+		<div class="header-inner">
+			<a href="index.jsp" class="logo" aria-label="모닥 처음 화면">
+				<img src="images/logo-mark.png" alt="">
+				<span class="logo-text"><b>모닥</b><small>MODAK</small></span>
+			</a>
+			<div class="header-actions">
+				<c:choose>
+					<c:when test="${empty sessionScope.LOGIN}">
+						<a href="loginForm.jsp">로그인</a>
+						<a href="registerForm.jsp">회원가입</a>
+					</c:when>
+					<c:otherwise>
+						<span class="hello"><b><c:out value="${sessionScope.NAME}"/></b>님</span>
+						<c:if test="${sessionScope.LOGIN == 'admin'}">
+							<a href="admin/index.jsp" class="admin-link">관리자 화면</a>
+						</c:if>
+						<a href="logout.jsp">로그아웃</a>
+					</c:otherwise>
+				</c:choose>
+				<a href="cart.jsp" class="cart-link">장바구니 <span class="cart-count">${fn:length(sessionScope.CART)}</span></a>
+			</div>
+		</div>
+	</div>
+	<nav class="main-nav" aria-label="주 메뉴">
+		<div class="header-inner">
 			<c:forEach var="navCat" items="${navCategories}">
 			<c:url var="navUrl" value="productList.jsp"><c:param name="category" value="${navCat}"/></c:url>
 			<a href="${navUrl}" class="${onList && param.category == navCat ? 'active' : ''}">${navCat}</a>
 			</c:forEach>
-			<a href="myOrder.jsp" class="${fn:endsWith(headerUri, 'myOrder.jsp') || fn:endsWith(headerUri, 'orderDetail.jsp') ? 'active' : ''}">주문 내역</a>
-		</nav>
-		<div class="header-actions">
-			<a href="cart.jsp" class="btn btn-gray cart-link">장바구니 <span class="cart-count">${fn:length(sessionScope.CART)}</span></a>
-			<c:choose>
-				<c:when test="${empty sessionScope.LOGIN}">
-					<a href="loginForm.jsp" class="btn btn-outline">로그인</a>
-					<a href="registerForm.jsp" class="btn btn-forest">회원가입</a>
-				</c:when>
-				<c:otherwise>
-					<span class="hello"><b><c:out value="${sessionScope.NAME}"/></b>님</span>
-					<c:if test="${sessionScope.LOGIN == 'admin'}">
-						<a href="admin/index.jsp" class="btn btn-outline">관리자 화면</a>
-					</c:if>
-					<a href="logout.jsp" class="btn btn-gray">로그아웃</a>
-				</c:otherwise>
-			</c:choose>
+			<a href="myOrder.jsp" class="nav-orders ${fn:endsWith(headerUri, 'myOrder.jsp') || fn:endsWith(headerUri, 'orderDetail.jsp') ? 'active' : ''}">주문 내역</a>
 		</div>
-	</div>
+	</nav>
 </header>

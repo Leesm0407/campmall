@@ -7,46 +7,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>회원가입 | 모닥</title>
 <link rel="icon" type="image/png" href="images/logo-mark.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261123">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="css/style.css?v=20261129">
 </head>
 <body>
 <%@ include file="common/header.jsp" %>
 
 <%-- 회원가입 폼 - CHAPTER10/register.jsp 방식 (아이디 중복 확인 팝업 + 비밀번호 규칙 검사) --%>
-<main class="auth-wrap">
-	<form class="auth-card wide" name="fr" method="post" action="register.jsp" onsubmit="return checkForm(this)">
-		<input type="hidden" name="idChecked" value="N">
-		<div class="auth-title">
-			<h1>회원가입</h1>
-			<p>가입하고 캠핑 장비를 간편하게 주문하세요.</p>
-		</div>
-		<div class="field">
-			<label for="idfield">아이디</label>
-			<div class="input-row">
-				<input type="text" name="userId" id="idfield" class="input" maxlength="20" placeholder="영문·숫자 4~20자" autocomplete="username">
-				<button type="button" class="btn btn-gray" onclick="winopen()">중복 확인</button>
+<main class="join-wrap">
+	<div class="join-box">
+		<h1>회원가입</h1>
+		<p class="req-note"><span class="req">*</span> 필수 입력 항목</p>
+		<form name="fr" method="post" action="register.jsp" onsubmit="return checkForm(this)">
+			<input type="hidden" name="idChecked" value="N">
+			<table class="form-table">
+				<tr>
+					<th scope="row"><label for="idfield">아이디</label> <span class="req">*</span></th>
+					<td>
+						<div class="input-row">
+							<input type="text" name="userId" id="idfield" class="input" maxlength="20" placeholder="영문, 숫자 4~20자" autocomplete="username">
+							<button type="button" class="btn" onclick="winopen()">중복 확인</button>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="pwfield">비밀번호</label> <span class="req">*</span></th>
+					<td>
+						<div class="input-row">
+							<input type="password" name="password" id="pwfield" class="input" autocomplete="new-password">
+							<span class="help">8자 이상, 문자/숫자/특수문자 포함</span>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="pwfield2">비밀번호 확인</label> <span class="req">*</span></th>
+					<td><input type="password" name="password2" id="pwfield2" class="input" autocomplete="new-password"></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="namefield">이름</label> <span class="req">*</span></th>
+					<td><input type="text" name="name" id="namefield" class="input" maxlength="30"></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="phonefield">전화번호</label> <span class="req">*</span></th>
+					<td><input type="tel" name="phone" id="phonefield" class="input" maxlength="13" placeholder="010-1234-5678"></td>
+				</tr>
+			</table>
+			<div class="btn-row">
+				<button type="submit" class="btn btn-black btn-lg">가입하기</button>
 			</div>
-		</div>
-		<div class="field">
-			<label for="pwfield">비밀번호</label>
-			<input type="password" name="password" id="pwfield" class="input" placeholder="8자 이상, 문자·숫자·특수문자 포함" autocomplete="new-password">
-		</div>
-		<div class="field">
-			<label for="pwfield2">비밀번호 확인</label>
-			<input type="password" name="password2" id="pwfield2" class="input" autocomplete="new-password">
-		</div>
-		<div class="field">
-			<label for="namefield">이름</label>
-			<input type="text" name="name" id="namefield" class="input" maxlength="30">
-		</div>
-		<div class="field">
-			<label for="phonefield">전화번호</label>
-			<input type="tel" name="phone" id="phonefield" class="input" maxlength="13" placeholder="010-1234-5678">
-		</div>
-		<button type="submit" class="btn btn-forest btn-lg btn-block">가입하기</button>
-		<p class="auth-foot">이미 회원이세요? <a href="loginForm.jsp">로그인</a></p>
-	</form>
+		</form>
+		<p class="auth-foot">이미 회원이신가요? <a href="loginForm.jsp">로그인</a></p>
+	</div>
 </main>
 
 <%@ include file="common/footer.jsp" %>

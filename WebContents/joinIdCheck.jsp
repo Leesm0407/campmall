@@ -27,8 +27,8 @@
 <head>
 <meta charset="UTF-8">
 <title>아이디 중복 확인 | 모닥</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261123">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="css/style.css?v=20261129">
 </head>
 <body class="page-white">
 <div class="popup">
@@ -36,15 +36,16 @@
 <% if (!valid) { %>
 	<p class="result-no">아이디는 영문과 숫자로 4~20자 입력해 주세요.</p>
 <% } else if (result) { %>
-	<p class="result-no"><b><%= userId %></b>은(는) 이미 사용 중인 아이디예요.</p>
+	<p class="result-no"><b><%= userId %></b>은(는) 이미 사용 중인 아이디입니다.</p>
 <% } else { %>
-	<p class="result-ok"><b><%= userId %></b>은(는) 사용할 수 있는 아이디예요.</p>
-	<button type="button" class="btn btn-forest btn-block" onclick="useId()">이 아이디 사용하기</button>
+	<p class="result-ok"><b><%= userId %></b>은(는) 사용할 수 있는 아이디입니다.</p>
+	<button type="button" class="btn btn-black btn-block" onclick="useId()">이 아이디 사용하기</button>
 <% } %>
 	<form action="joinIdCheck.jsp" method="get" name="wfr" class="input-row">
 		<input type="text" name="userId" class="input" value="<%= userId %>" maxlength="20" aria-label="아이디">
-		<button type="submit" class="btn btn-gray">다시 확인</button>
+		<button type="submit" class="btn">다시 확인</button>
 	</form>
+	<p class="popup-help">영문, 숫자 4~20자</p>
 </div>
 <script type="text/javascript">
 // 확인한 아이디를 회원가입 창(opener)에 넣고 팝업을 닫는다
