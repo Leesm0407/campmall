@@ -514,24 +514,6 @@ span.thumb { filter: none; }
 .admin-form .btn-row { margin-top: 24px; gap: 6px; }
 .admin-form .btn-row .btn { min-width: 120px; }
 
-/* ---------- AI 질문 화면 (admin/aiReport.jsp) ---------- */
-.ai-form { padding: 20px; border: 1px solid #DDDDDD; background: #FAFAFA; }
-.ai-examples { margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.ai-examples-label { margin-right: 6px; font-size: 13px; font-weight: 700; }
-.ai-examples .btn { background: #fff; }
-.ai-form .textarea { display: block; background: #fff; }
-.ai-submit { margin-top: 12px; display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
-.ai-submit .note { font-size: 12px; color: #767676; }
-.ai-answer {
-	padding: 20px 24px; border: 1px solid #DDDDDD; border-left: 3px solid #1F3D2B; background: #fff;
-	font-size: 14px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere;
-}
-.ai-error { margin-top: 20px; padding: 14px 18px; border: 1px solid #F0C4C4; background: #FFF6F6; color: #C62828; font-size: 14px; }
-@media (max-width: 760px) {
-	.ai-form { padding: 16px; }
-	.ai-submit { flex-direction: column; align-items: stretch; gap: 8px; }
-}
-
 /* ---------- 반응형 ---------- */
 @media (max-width: 1024px) {
 	.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

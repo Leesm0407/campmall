@@ -30,7 +30,6 @@
   admin_orderDetail.html     관리자 - 주문 상세
   admin_userList.html        관리자 - 회원 관리
   admin_inquiry.html         관리자 - 1:1 문의 답변 (대화 예시)
-  admin_aiReport.html        관리자 - AI 매출 분석 (답변 예시)
 
 [그림]  모든 그림은 <img> 태그 → 디자인 보기에서 클릭 -> 속성 패널(Ctrl+F3)의 Src·W·H로 교체
   images\logo-mark.png        로고 (헤더용 88x88)

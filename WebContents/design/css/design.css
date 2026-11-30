@@ -471,21 +471,6 @@ table { border-collapse: collapse; }
 .admin-form .btn-row { margin-top: 24px; }
 .admin-form .btn-row .btn { min-width: 120px; margin: 0 3px; }
 
-/* ---------- AI 질문 화면 (AI 매출 분석) ---------- */
-.ai-form { padding: 20px; border: 1px solid #DDDDDD; background: #FAFAFA; }
-.ai-examples { margin-bottom: 6px; font-size: 0; }
-.ai-examples > span, .ai-examples > .btn { display: inline-block; margin: 0 6px 6px 0; vertical-align: middle; }
-.ai-examples-label { margin-right: 12px !important; font-size: 13px; font-weight: 700; }
-.ai-examples .btn { background: #FFFFFF; }
-.ai-form .textarea { display: block; background: #FFFFFF; }
-.ai-submit { margin-top: 12px; text-align: right; }
-.ai-submit .note { margin-right: 12px; font-size: 12px; color: #767676; vertical-align: middle; }
-.ai-answer {
-	padding: 20px 24px; border: 1px solid #DDDDDD; border-left: 3px solid #1F3D2B; background: #FFFFFF;
-	font-size: 14px; line-height: 1.8; white-space: pre-wrap; word-wrap: break-word;
-}
-.ai-error { margin-top: 20px; padding: 14px 18px; border: 1px solid #F0C4C4; background: #FFF6F6; color: #C62828; font-size: 14px; }
-
 /* ---------- 1:1 문의 ---------- */
 .chat-product:after, .chat-form:after, .inquiry-layout:after { content: ""; display: block; clear: both; }
 .ask-link { margin-top: 14px; text-align: right; font-size: 13px; }
@@ -607,9 +592,6 @@ table { border-collapse: collapse; }
 	.admin-user { margin-top: 0; }
 	.admin-content { padding: 20px 16px 40px; }
 	.admin-form .grid-table th, .view-table th { width: 88px; padding-left: 10px; padding-right: 10px; }
-	.ai-form { padding: 16px; }
-	.ai-submit .note { display: block; margin: 0 0 8px; text-align: left; }
-	.ai-submit .btn { display: block; width: 100%; }
 	.room-panel { float: none; width: auto; border-bottom: 1px solid #DDDDDD; }
 	.inquiry-layout .chat-box { margin-left: 0; border-left: 0; }
 	.message { max-width: 90%; }
