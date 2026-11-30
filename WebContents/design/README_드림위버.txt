@@ -22,12 +22,15 @@
   orderDetail.html           주문 상세
   loginForm.html             로그인
   registerForm.html          회원가입
+  inquiry.html               1:1 문의 (대화 예시)
   admin_index.html           관리자 홈
   admin_productList.html     관리자 - 상품 관리
   admin_productForm.html     관리자 - 상품 등록·수정
   admin_orderList.html       관리자 - 주문 관리
   admin_orderDetail.html     관리자 - 주문 상세
   admin_userList.html        관리자 - 회원 관리
+  admin_inquiry.html         관리자 - 1:1 문의 답변 (대화 예시)
+  admin_aiReport.html        관리자 - AI 매출 분석 (답변 예시)
 
 [그림]  모든 그림은 <img> 태그 → 디자인 보기에서 클릭 -> 속성 패널(Ctrl+F3)의 Src·W·H로 교체
   images\logo-mark.png        로고 (헤더용 88x88)
@@ -45,7 +48,7 @@
   - BEST 순위 숫자와 SOLD OUT 글자는 디자인 보기에서도 보이도록 실제 글자(<span>)로 넣었습니다.
 
 [주의]
-  - 이 폴더는 "디자인 확인·수정용"입니다. 상품·주문 내용은 예시 데이터이고,
+  - 이 폴더는 "디자인 확인·수정용"입니다. 상품·주문 내용, AI 답변, 문의 대화는 예시이고,
     로그인·장바구니·주문 같은 기능은 동작하지 않습니다.
   - 실제로 동작하는 사이트는 상위 폴더(WebContents)의 .jsp 파일입니다.
     여기서 바꾼 디자인을 실제 사이트에도 적용하려면 같은 이름의 .jsp 파일

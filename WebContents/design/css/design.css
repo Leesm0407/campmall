@@ -98,6 +98,7 @@ table { border-collapse: collapse; }
 .logo-text small { display: block; margin-top: 3px; font-size: 10px; font-weight: 700; letter-spacing: 2.6px; color: #707070; }
 .header-actions { float: right; margin-top: 20.25px; font-size: 13px; white-space: nowrap; }
 .header-actions > a, .header-actions .hello { float: left; margin-left: 4px; padding: 12px 10px; line-height: 19.5px; color: #555555; }
+.header-actions > :first-child { margin-left: 0; }
 .header-actions .hello { color: #111111; }
 .header-actions .hello b { font-weight: 700; }
 .header-actions .admin-link { color: #1F3D2B; font-weight: 700; }
@@ -470,6 +471,67 @@ table { border-collapse: collapse; }
 .admin-form .btn-row { margin-top: 24px; }
 .admin-form .btn-row .btn { min-width: 120px; margin: 0 3px; }
 
+/* ---------- AI 질문 화면 (AI 매출 분석) ---------- */
+.ai-form { padding: 20px; border: 1px solid #DDDDDD; background: #FAFAFA; }
+.ai-examples { margin-bottom: 6px; font-size: 0; }
+.ai-examples > span, .ai-examples > .btn { display: inline-block; margin: 0 6px 6px 0; vertical-align: middle; }
+.ai-examples-label { margin-right: 12px !important; font-size: 13px; font-weight: 700; }
+.ai-examples .btn { background: #FFFFFF; }
+.ai-form .textarea { display: block; background: #FFFFFF; }
+.ai-submit { margin-top: 12px; text-align: right; }
+.ai-submit .note { margin-right: 12px; font-size: 12px; color: #767676; vertical-align: middle; }
+.ai-answer {
+	padding: 20px 24px; border: 1px solid #DDDDDD; border-left: 3px solid #1F3D2B; background: #FFFFFF;
+	font-size: 14px; line-height: 1.8; white-space: pre-wrap; word-wrap: break-word;
+}
+.ai-error { margin-top: 20px; padding: 14px 18px; border: 1px solid #F0C4C4; background: #FFF6F6; color: #C62828; font-size: 14px; }
+
+/* ---------- 1:1 문의 ---------- */
+.chat-product:after, .chat-form:after, .inquiry-layout:after { content: ""; display: block; clear: both; }
+.ask-link { margin-top: 14px; text-align: right; font-size: 13px; }
+.ask-link a, .footer-col a { color: #555555; text-decoration: underline; }
+.chat-wrap { max-width: 760px; margin: 32px auto 0; }
+.chat-product { margin-bottom: 12px; padding: 12px 16px; border: 1px solid #E5E5E5; }
+.chat-product .thumb { float: left; margin-right: 12px; }
+.chat-product > div { overflow: hidden; }
+.chat-product .muted { display: block; font-size: 12px; }
+.chat-box { border: 1px solid #DDDDDD; background: #FFFFFF; }
+.chat-log { height: 460px; padding: 20px; overflow-y: auto; background: #FAFAFA; }
+.chat-log .empty { font-size: 14px; color: #767676; }
+/* 말풍선: display:table → 글자 길이만큼만 넓어짐 */
+.message { display: table; max-width: 78%; margin-bottom: 14px; }
+.message small { font-size: 12px; color: #767676; }
+.message p {
+	margin-top: 4px; padding: 10px 14px; border: 1px solid #E5E5E5; background: #FFFFFF;
+	font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word;
+}
+.message.own { margin-left: auto; text-align: right; }
+.message.own p { border-color: #111111; background: #111111; color: #FFFFFF; text-align: left; }
+/* 입력칸 + 보내기 버튼: 버튼을 오른쪽에 고정하고 입력칸은 남은 너비 */
+.chat-form { position: relative; padding: 12px 94px 12px 12px; border-top: 1px solid #E5E5E5; }
+.chat-form .btn { position: absolute; top: 12px; right: 12px; width: 74px; padding: 0; }
+.chat-status { margin-top: 8px; font-size: 13px; color: #C62828; }
+.chat-status:empty { display: none; }
+.chat-note { margin-top: 10px; font-size: 13px; color: #767676; }
+/* 관리자 답변 화면: 왼쪽 문의 목록(240px, 오른쪽 선 포함) + 오른쪽 대화 */
+.inquiry-layout { border: 1px solid #DDDDDD; background: #FAFAFA; }
+.room-panel { float: left; width: 239px; }
+.inquiry-layout .chat-box { margin-left: 239px; border: 0; border-left: 1px solid #DDDDDD; }
+.room-title { padding: 12px 16px; border-bottom: 1px solid #DDDDDD; font-size: 13px; font-weight: 700; }
+.room-list a { display: block; padding: 12px 16px; border-bottom: 1px solid #E5E5E5; color: #333333; font-size: 13px; }
+.room-list a:hover { background: #F0F0F0; text-decoration: none; }
+.room-list a[aria-current] { background: #333333; color: #FFFFFF; }
+.room-list .room-id, .room-list small { color: #767676; }
+.room-list a[aria-current] .room-id, .room-list a[aria-current] small { color: #CFCFCF; }
+.room-list small { margin-top: 2px; display: block; font-size: 12px; }
+.room-list .empty { padding: 16px; font-size: 13px; color: #767676; }
+.room-wait { margin-left: 6px; padding: 1px 6px; background: #C62828; color: #FFFFFF; font-size: 11px; font-weight: 700; }
+.chat-placeholder { padding: 80px 20px; text-align: center; color: #767676; }
+.menu-count {
+	display: inline-block; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px;
+	background: #C62828; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; vertical-align: 2px;
+}
+
 /* ---------- 화면이 좁을 때 (브라우저 미리 보기용) ---------- */
 @media (max-width: 1299px) {
 	.hero-img { width: 1300px; margin-top: 0; margin-left: calc(50% - 650px); }
@@ -545,4 +607,10 @@ table { border-collapse: collapse; }
 	.admin-user { margin-top: 0; }
 	.admin-content { padding: 20px 16px 40px; }
 	.admin-form .grid-table th, .view-table th { width: 88px; padding-left: 10px; padding-right: 10px; }
+	.ai-form { padding: 16px; }
+	.ai-submit .note { display: block; margin: 0 0 8px; text-align: left; }
+	.ai-submit .btn { display: block; width: 100%; }
+	.room-panel { float: none; width: auto; border-bottom: 1px solid #DDDDDD; }
+	.inquiry-layout .chat-box { margin-left: 0; border-left: 0; }
+	.message { max-width: 90%; }
 }
