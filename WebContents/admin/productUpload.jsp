@@ -13,6 +13,7 @@
 
 	String msg = null;
 	boolean ok = false;
+	String back = "productList.jsp";   // 저장한 상품의 카테고리 탭으로 돌아간다
 	try {
 		MultipartRequest multi = new MultipartRequest(request, tempDir.getPath(), UploadUtil.MAX_SIZE, "utf-8", new DefaultFileRenamePolicy());
 		String name = multi.getParameter("name");
@@ -47,6 +48,7 @@
 				ProductDao dao = new ProductDao();
 				dao.insert(conn, product);
 				ok = true;
+				back = "productList.jsp?category=" + java.net.URLEncoder.encode(category, "UTF-8");
 				msg = "상품을 등록했어요.";
 			} catch (SQLException e) {
 				e.printStackTrace();
@@ -69,7 +71,7 @@
 <script>
 	alert("<%= msg %>");
 <% if (ok) { %>
-	location.href = "productList.jsp";
+	location.href = "<%= back %>";
 <% } else { %>
 	history.go(-1);
 <% } %>

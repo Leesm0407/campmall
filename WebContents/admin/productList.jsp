@@ -5,19 +5,45 @@
 <%@ include file="adminCheck.jsp" %>
 <%
 	// 관리자 상품 목록 - CHAPTER10/list.jsp 방식 (표 + 수정·삭제 버튼 + 상품 등록)
+	// ?category= 가 있으면 그 카테고리 상품만 (없거나 잘못된 값이면 전체)
 	request.setCharacterEncoding("utf-8");
+	String category = request.getParameter("category");
+	if (!Product.isCategory(category)) {
+		category = null;
+	}
 	Connection conn = ConnectionProvider.getConnection();
-	List<Product> list = null;
+	List<Product> allList = null;
 	try {
 		ProductDao dao = new ProductDao();
-		list = dao.selectList(conn, null, "");
+		allList = dao.selectList(conn, null, "");
 	} catch (SQLException e) {
 		e.printStackTrace();
 	} finally {
 		JdbcUtil.close(conn);
 	}
+	if (allList == null) {
+		allList = new ArrayList<Product>();
+	}
+	// 카테고리별 상품 수(탭 옆 숫자)를 세고, 고른 카테고리 상품만 list에 담는다
+	Map<String, Integer> counts = new HashMap<String, Integer>();
+	for (String c : Product.CATEGORIES) {
+		counts.put(c, 0);
+	}
+	List<Product> list = new ArrayList<Product>();
+	for (Product p : allList) {
+		if (counts.containsKey(p.getCategory())) {
+			counts.put(p.getCategory(), counts.get(p.getCategory()) + 1);
+		}
+		if (category == null || category.equals(p.getCategory())) {
+			list.add(p);
+		}
+	}
 %>
 <c:set var="list" value="<%=list%>"/>
+<c:set var="total" value="<%=allList.size()%>"/>
+<c:set var="category" value="<%=category%>"/>
+<c:set var="categories" value="<%=Product.CATEGORIES%>"/>
+<c:set var="counts" value="<%=counts%>"/>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -43,8 +69,19 @@
 
 	<div class="admin-content">
 		<div class="admin-bar">
-			<span>총 <b>${list.size()}</b>개</span>
+			<nav class="filter-tabs" aria-label="카테고리별 보기">
+				<a href="productList.jsp" class="${empty category ? 'active' : ''}">전체 ${total}</a>
+				<c:forEach var="cat" items="${categories}">
+				<c:url var="catUrl" value="productList.jsp"><c:param name="category" value="${cat}"/></c:url>
+				<a href="${catUrl}" class="${category == cat ? 'active' : ''}">${cat} ${counts[cat]}</a>
+				</c:forEach>
+			</nav>
 		</div>
+		<c:choose>
+		<c:when test="${empty list}">
+		<div class="empty-box"><p>이 카테고리에 등록된 상품이 없습니다.</p></div>
+		</c:when>
+		<c:otherwise>
 		<div class="table-scroll">
 		<table class="grid-table wide">
 			<thead>
@@ -92,6 +129,8 @@
 			</tbody>
 		</table>
 		</div>
+		</c:otherwise>
+		</c:choose>
 	</div>
 </main>
 </body>

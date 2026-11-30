@@ -9,12 +9,17 @@
 		productId = Integer.parseInt(request.getParameter("productId"));
 	} catch (NumberFormatException e) {}
 	String msg = null;
+	String back = "productList.jsp";   // 지운 상품이 있던 카테고리 탭으로 돌아간다
 
 	Connection conn = ConnectionProvider.getConnection();
 	try {
 		PurchaseDao pDao = new PurchaseDao();
 		ProductDao dao = new ProductDao();
-		if (dao.selectById(conn, productId) == null) {
+		Product product = dao.selectById(conn, productId);
+		if (product != null) {
+			back = "productList.jsp?category=" + java.net.URLEncoder.encode(product.getCategory(), "UTF-8");
+		}
+		if (product == null) {
 			msg = "찾는 상품이 없어요.";
 		} else if (pDao.countByProduct(conn, productId) > 0) {
 			msg = "주문 기록이 있는 상품은 삭제할 수 없어요. 재고를 0으로 바꾸면 품절로 표시돼요.";
@@ -38,7 +43,7 @@
 <body>
 <script>
 	alert("<%= msg %>");
-	location.href = "productList.jsp";
+	location.href = "<%= back %>";
 </script>
 </body>
 </html>
