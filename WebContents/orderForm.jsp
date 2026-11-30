@@ -138,8 +138,21 @@
 					<td><input type="tel" id="phone" name="phone" class="input w-md" maxlength="13" placeholder="010-1234-5678" value="<c:out value="${user.phone}"/>" autocomplete="tel"></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="address">주소</label> <span class="req">*</span></th>
-					<td><input type="text" id="address" name="address" class="input" maxlength="200" placeholder="도로명 주소와 상세 주소" autocomplete="street-address"></td>
+					<th scope="row"><label for="zipcode">우편번호</label> <span class="req">*</span></th>
+					<td>
+						<div class="input-row">
+							<input type="text" id="zipcode" name="zipcode" class="input w-sm" placeholder="우편번호" readonly>
+							<button type="button" class="btn" onclick="searchPostcode()">주소 검색</button>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="address">기본 주소</label> <span class="req">*</span></th>
+					<td><input type="text" id="address" name="address" class="input" maxlength="150" placeholder="주소 검색 버튼을 눌러 주세요" readonly onclick="searchPostcode()"></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="detailAddress">상세 주소</label></th>
+					<td><input type="text" id="detailAddress" name="detailAddress" class="input" maxlength="40" placeholder="동·호수 등 (선택)" autocomplete="address-line2"></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="memo">요청사항</label> <span class="muted">(선택)</span></th>
@@ -167,7 +180,22 @@
 </main>
 
 <%@ include file="common/footer.jsp" %>
+<!-- 카카오 우편번호 API - 수업 예제 CHAPTER10/zipcode/address.jsp 방식 -->
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script type="text/javascript">
+function searchPostcode() {
+	new kakao.Postcode({
+		oncomplete: function(data) {
+			// 우편번호
+			document.getElementById("zipcode").value = data.zonecode;
+			// 도로명 또는 지번 주소
+			var address = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+			document.getElementById("address").value = address;
+			// 상세주소에 커서 이동
+			document.getElementById("detailAddress").focus();
+		}
+	}).open();
+}
 function checkOrder(frm) {
 	if (frm.receiver.value.trim() == "") {
 		alert("받는 사람을 입력해 주세요.");
@@ -179,9 +207,9 @@ function checkOrder(frm) {
 		frm.phone.focus();
 		return false;
 	}
-	if (frm.address.value.trim().length < 5) {
-		alert("주소를 자세히 입력해 주세요.");
-		frm.address.focus();
+	if (frm.zipcode.value == "" || frm.address.value == "") {
+		alert("주소 검색 버튼을 눌러 주소를 선택해 주세요.");
+		searchPostcode();
 		return false;
 	}
 	frm.ok.disabled = true;

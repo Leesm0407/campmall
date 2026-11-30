@@ -13,11 +13,15 @@
 	}
 	String receiver = request.getParameter("receiver");
 	String phone = request.getParameter("phone");
-	String address = request.getParameter("address");
+	String zipcode = request.getParameter("zipcode");               // 주소 검색으로 채운 우편번호
+	String address = request.getParameter("address");               // 주소 검색으로 채운 도로명(지번) 주소
+	String detailAddress = request.getParameter("detailAddress");   // 직접 입력한 상세 주소
 	String memo = request.getParameter("memo");
 	receiver = receiver == null ? "" : receiver.trim();
 	phone = phone == null ? "" : phone.trim();
+	zipcode = zipcode == null ? "" : zipcode.trim();
 	address = address == null ? "" : address.trim();
+	detailAddress = detailAddress == null ? "" : detailAddress.trim();
 	memo = memo == null ? "" : memo.trim();
 
 	String msg = null;
@@ -27,8 +31,11 @@
 	// 1) 입력값 확인 (주문서와 같은 규칙)
 	if (receiver.isEmpty() || receiver.length() > 30) msg = "받는 사람을 입력해 주세요.";
 	else if (!phone.matches("[0-9-]{9,13}")) msg = "전화번호를 숫자와 -로 입력해 주세요.";
-	else if (address.length() < 5 || address.length() > 200) msg = "주소를 자세히 입력해 주세요.";
+	else if (!zipcode.matches("[0-9]{5}") || address.isEmpty()) msg = "주소 검색 버튼을 눌러 주소를 선택해 주세요.";
+	else if (address.length() > 150 || detailAddress.length() > 40) msg = "주소가 너무 길어요. 다시 확인해 주세요.";
 	else if (memo.length() > 200) msg = "요청사항은 200자 이내로 입력해 주세요.";
+	// 우편번호 + 기본 주소 + 상세 주소를 purchase 테이블의 address 한 칸에 저장 (예: (06236) 서울 강남구 테헤란로 152 101호)
+	address = "(" + zipcode + ") " + address + (detailAddress.isEmpty() ? "" : " " + detailAddress);
 
 	// 2) 주문서에서 받은 한 번용 값 확인 (새로고침·두 번 누르기로 같은 주문이 두 번 들어오는 것 방지)
 	List<Cart> items = new ArrayList<Cart>();
