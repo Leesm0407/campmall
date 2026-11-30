@@ -44,7 +44,6 @@
 	</div>
 
 	<div class="admin-content">
-		<p class="admin-desc">고객이 보낸 문의에 답변합니다. 대화는 서버 메모리에 저장되어 톰캣을 다시 시작하면 지워집니다.</p>
 		<div class="inquiry-layout">
 			<aside class="room-panel">
 				<h2 class="room-title">문의 목록</h2>

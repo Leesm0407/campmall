@@ -61,7 +61,6 @@
 				<a href="${filterUrl}" class="${status == s ? 'active' : ''}">${s} ${counts[s]}</a>
 				</c:forEach>
 			</nav>
-			<span class="note">취소로 바꾸면 재고 자동 복구 / 취소된 주문은 상태 변경 불가</span>
 		</div>
 
 		<c:choose>

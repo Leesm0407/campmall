@@ -54,7 +54,6 @@
 	</div>
 
 	<div class="admin-content">
-		<p class="admin-desc">주문·상품 데이터를 Gemma 3(Ollama)가 읽고 질문에 답합니다. 답변은 참고용이고, 정확한 숫자는 주문 관리 화면에서 확인하세요.</p>
 
 		<form method="post" action="aiReport.jsp" class="ai-form"
 			onsubmit="document.getElementById('send').disabled=true;
@@ -70,7 +69,6 @@
 			<textarea name="question" id="question" class="textarea" rows="4" maxlength="500" required
 				placeholder="주문·매출 데이터에 대해 질문하세요."><c:out value="${question}"/></textarea>
 			<div class="ai-submit">
-				<span class="note">답변까지 30초 정도 걸릴 수 있습니다.</span>
 				<button id="send" type="submit" class="btn btn-dark">분석하기</button>
 			</div>
 		</form>

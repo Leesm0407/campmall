@@ -81,8 +81,6 @@
 					<c:otherwise>구매 가능 (${p.stock}개)</c:otherwise>
 				</c:choose>
 				</dd>
-				<dt>누적 판매</dt>
-				<dd>${p.sold}개</dd>
 			</dl>
 			<div class="qty-row">
 				<label for="amount">수량</label>
