@@ -78,7 +78,7 @@
 	<section class="section">
 		<div class="section-inner">
 			<div class="section-head">
-				<h2 class="section-title">BEST<span class="section-sub">판매량 순</span></h2>
+				<h2 class="section-title">BEST</h2>
 				<a href="productList.jsp?sort=popular" class="more-link">더보기</a>
 			</div>
 			<div class="product-grid best-grid">

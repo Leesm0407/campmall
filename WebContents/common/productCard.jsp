@@ -16,7 +16,7 @@
 	<div class="product-body">
 		<span class="badge-cat">${p.category}</span>
 		<h3><a href="productDetail.jsp?productId=${p.productId}"><c:out value="${p.name}"/></a></h3>
-		<p class="product-meta">누적 판매 ${p.sold}개<c:if test="${p.lowStock}"> · ${p.stock}개 남음</c:if></p>
+		<c:if test="${p.lowStock}"><p class="product-meta">${p.stock}개 남음</p></c:if>
 		<div class="product-bottom">
 			<span class="price"><fmt:formatNumber value="${p.price}" pattern="#,###"/>원</span>
 			<c:choose>
