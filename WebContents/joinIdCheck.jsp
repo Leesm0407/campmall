@@ -28,7 +28,7 @@
 <meta charset="UTF-8">
 <title>아이디 중복 확인 | 모닥</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130">
+<link rel="stylesheet" href="css/style.css?v=20261130b">
 </head>
 <body class="page-white">
 <div class="popup">

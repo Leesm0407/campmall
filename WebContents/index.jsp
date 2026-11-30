@@ -25,7 +25,7 @@
 <title>모닥 - 캠핑용품 쇼핑몰</title>
 <link rel="icon" type="image/png" href="images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130">
+<link rel="stylesheet" href="css/style.css?v=20261130b">
 </head>
 <body class="page-white">
 <%@ include file="common/header.jsp" %>
@@ -36,6 +36,7 @@
 			<h1>오늘 밤은 모닥에서</h1>
 			<p>텐트부터 랜턴까지, 캠핑에 필요한 장비를 한곳에서</p>
 			<a href="productList.jsp" class="btn btn-white">전체 상품 보기</a>
+			<a href="recommend.jsp" class="btn btn-ghost">AI 장비 추천 받기</a>
 		</div>
 	</section>
 

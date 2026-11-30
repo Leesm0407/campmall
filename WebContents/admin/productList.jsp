@@ -52,7 +52,7 @@
 <title>상품 관리 | 모닥</title>
 <link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="../css/style.css?v=20261130">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body class="admin-body">
 <%@ include file="sidebar.jsp" %>

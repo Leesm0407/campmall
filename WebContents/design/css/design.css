@@ -118,6 +118,24 @@ table { border-collapse: collapse; }
 .main-nav .nav-orders { float: right; margin-right: 0; color: #555555; font-weight: 500; }
 .main-nav .nav-orders.active { color: #111111; font-weight: 700; }
 
+/* ---------- AI 장비 추천 메뉴 · 메인 배너 두 번째 버튼 · 질문 화면 ---------- */
+/* 디자인 파일은 '주문 내역'이 먼저 오른쪽에 붙고, 그 왼쪽에 'AI 장비 추천'이 붙는다 (float:right 순서) */
+.main-nav .nav-ai { float: right; color: #1F3D2B; font-weight: 700; }
+.btn-ghost { background: transparent; border-color: rgba(255, 255, 255, .8); color: #FFFFFF; }
+.hero .btn + .btn { margin-left: 8px; }
+.ai-form { margin-top: 32px; padding: 20px; border: 1px solid #DDDDDD; background: #FAFAFA; }
+.ai-examples { margin-bottom: 6px; font-size: 0; }
+.ai-examples > span, .ai-examples > .btn { display: inline-block; margin: 0 6px 6px 0; vertical-align: middle; }
+.ai-examples-label { margin-right: 12px !important; font-size: 13px; font-weight: 700; }
+.ai-examples .btn { background: #FFFFFF; }
+.ai-form .textarea { display: block; background: #FFFFFF; }
+.ai-submit { margin-top: 12px; text-align: right; }
+.ai-submit .note { margin-right: 12px; font-size: 12px; color: #767676; vertical-align: middle; }
+.ai-answer {
+	padding: 20px 24px; border: 1px solid #DDDDDD; border-left: 3px solid #1F3D2B; background: #FFFFFF;
+	font-size: 14px; line-height: 1.8; white-space: pre-wrap; word-wrap: break-word;
+}
+
 /* ---------- 푸터 ---------- */
 .site-footer { background: #F7F7F7; border-top: 1px solid #E5E5E5; color: #555555; font-size: 13px; line-height: 1.8; }
 .footer-inner { max-width: 1248px; margin: 0 auto; padding: 48px 24px 56px; }
@@ -591,6 +609,10 @@ table { border-collapse: collapse; }
 	.admin-top h1 { line-height: 36px; }
 	.admin-user { margin-top: 0; }
 	.admin-content { padding: 20px 16px 40px; }
+	.main-nav .nav-ai { float: none; }
+	.ai-form { padding: 16px; }
+	.ai-submit .note { display: block; margin: 0 0 8px; text-align: left; }
+	.ai-submit .btn { display: block; width: 100%; }
 	.admin-form .grid-table th, .view-table th { width: 88px; padding-left: 10px; padding-right: 10px; }
 	.room-panel { float: none; width: auto; border-bottom: 1px solid #DDDDDD; }
 	.inquiry-layout .chat-box { margin-left: 0; border-left: 0; }

@@ -23,6 +23,7 @@
   loginForm.html             로그인
   registerForm.html          회원가입
   inquiry.html               1:1 문의 (대화 예시)
+  recommend.html             AI 장비 추천 (답변 예시: 회색 캠핑 가구)
   admin_index.html           관리자 홈
   admin_productList.html     관리자 - 상품 관리
   admin_productForm.html     관리자 - 상품 등록·수정

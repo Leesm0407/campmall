@@ -39,6 +39,7 @@
 			<c:url var="navUrl" value="productList.jsp"><c:param name="category" value="${navCat}"/></c:url>
 			<a href="${navUrl}" class="${onList && param.category == navCat ? 'active' : ''}">${navCat}</a>
 			</c:forEach>
+			<a href="recommend.jsp" class="nav-ai ${fn:endsWith(headerUri, 'recommend.jsp') ? 'active' : ''}">AI 장비 추천</a>
 			<a href="myOrder.jsp" class="nav-orders ${fn:endsWith(headerUri, 'myOrder.jsp') || fn:endsWith(headerUri, 'orderDetail.jsp') ? 'active' : ''}">주문 내역</a>
 		</div>
 	</nav>
