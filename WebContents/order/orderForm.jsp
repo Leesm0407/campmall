@@ -6,8 +6,8 @@
 	// 주문서 - CHAPTER10/register.jsp 같은 입력 폼 + putCart.jsp의 장바구니 목록
 	// 로그인하지 않았으면 로그인 화면으로 보내고, 로그인 후에는 장바구니로 돌아오게 한다
 	if (session.getAttribute("LOGIN") == null) {
-		response.sendRedirect("loginForm.jsp?returnUrl="
-				+ java.net.URLEncoder.encode(request.getContextPath() + "/cart.jsp", "UTF-8"));
+		response.sendRedirect("../member/loginForm.jsp?returnUrl="
+				+ java.net.URLEncoder.encode(request.getContextPath() + "/cart/cart.jsp", "UTF-8"));
 		return;
 	}
 	request.setCharacterEncoding("utf-8");
@@ -48,7 +48,7 @@
 	}
 	if (msg != null) {   // 장바구니가 비었거나 재고가 모자라면 안내 후 장바구니로
 		request.setAttribute("msg", msg);
-		request.setAttribute("url", "cart.jsp");
+		request.setAttribute("url", "../cart/cart.jsp");
 		pageContext.forward("/common/alert.jsp");
 		return;
 	}
@@ -69,12 +69,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주문서 작성 | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body>
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
@@ -107,7 +107,7 @@
 							<div class="cart-product">
 								<span class="product-photo ${empty item.image ? 'empty' : ''}">
 									<c:if test="${not empty item.image}">
-									<img src="images/products/${item.image}" alt="" onerror="this.parentNode.classList.add('empty')">
+									<img src="../images/products/${item.image}" alt="" onerror="this.parentNode.classList.add('empty')">
 									</c:if>
 									<span class="no-photo"></span>
 								</span>
@@ -172,14 +172,14 @@
 		</section>
 
 		<div class="btn-row">
-			<a href="cart.jsp" class="btn btn-lg">장바구니로 돌아가기</a>
+			<a href="../cart/cart.jsp" class="btn btn-lg">장바구니로 돌아가기</a>
 			<button type="submit" name="ok" class="btn btn-black btn-lg btn-wide"><fmt:formatNumber value="${total}" pattern="#,###"/>원 주문하기</button>
 		</div>
 	</form>
 </div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="../common/footer.jsp" %>
 <!-- 카카오 우편번호 API - 수업 예제 CHAPTER10/zipcode/address.jsp 방식 -->
 <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script type="text/javascript">

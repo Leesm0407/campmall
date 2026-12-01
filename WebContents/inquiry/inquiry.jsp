@@ -1,12 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page import="java.sql.*,java.util.*,my.util.*,my.dao.*,my.model.*" %>
-<%@ include file="common/loginCheck.jsp" %>
+<%@ include file="../common/loginCheck.jsp" %>
 <%
 	// 1:1 문의 (고객) - 수업 예제 shop-chat/customer.jsp 방식
 	// 메시지 보내기와 새 메시지 확인은 js/chat-customer.js가 chat.jsp를 2초마다 불러서 한다.
 	if ("admin".equals(session.getAttribute("LOGIN"))) {   // 관리자는 답변 화면으로
-		response.sendRedirect("admin/inquiry.jsp");
+		response.sendRedirect("../admin/inquiry.jsp");
 		return;
 	}
 	response.setHeader("Cache-Control", "no-store");
@@ -44,13 +44,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1:1 문의 | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
-<script src="js/chat-customer.js" defer></script>
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
+<script src="../js/chat-customer.js" defer></script>
 </head>
 <body data-token="${token}">
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
@@ -62,10 +62,10 @@
 	<div class="chat-wrap">
 		<c:if test="${not empty p}">
 		<div class="chat-product">
-			<c:if test="${not empty p.image}"><img src="images/products/${p.image}" alt="" class="thumb" onerror="this.style.visibility='hidden'"></c:if>
+			<c:if test="${not empty p.image}"><img src="../images/products/${p.image}" alt="" class="thumb" onerror="this.style.visibility='hidden'"></c:if>
 			<div>
 				<span class="muted">문의 상품</span>
-				<a href="productDetail.jsp?productId=${p.productId}" class="cart-name"><c:out value="${p.name}"/></a>
+				<a href="../product/productDetail.jsp?productId=${p.productId}" class="cart-name"><c:out value="${p.name}"/></a>
 			</div>
 		</div>
 		</c:if>
@@ -83,6 +83,6 @@
 </div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="../common/footer.jsp" %>
 </body>
 </html>

@@ -48,12 +48,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>장바구니 | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body>
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
@@ -70,7 +70,7 @@
 	<c:when test="${empty cart}">
 	<div class="empty-box">
 		<p>장바구니에 담긴 상품이 없습니다.</p>
-		<a href="productList.jsp" class="btn">쇼핑 계속하기</a>
+		<a href="../product/productList.jsp" class="btn">쇼핑 계속하기</a>
 	</div>
 	</c:when>
 	<c:otherwise>
@@ -89,14 +89,14 @@
 			<tr>
 				<td class="col-info">
 					<div class="cart-product">
-						<a href="productDetail.jsp?productId=${item.productId}" class="product-photo ${empty item.image ? 'empty' : ''}">
+						<a href="../product/productDetail.jsp?productId=${item.productId}" class="product-photo ${empty item.image ? 'empty' : ''}">
 							<c:if test="${not empty item.image}">
-							<img src="images/products/${item.image}" alt="" onerror="this.parentNode.classList.add('empty')">
+							<img src="../images/products/${item.image}" alt="" onerror="this.parentNode.classList.add('empty')">
 							</c:if>
-							<span class="no-photo"><img src="images/icons/no-photo.svg" width="32" height="32" alt=""></span>
+							<span class="no-photo"><img src="../images/icons/no-photo.svg" width="32" height="32" alt=""></span>
 						</a>
 						<div class="cart-info">
-							<a href="productDetail.jsp?productId=${item.productId}" class="cart-name"><c:out value="${item.name}"/></a>
+							<a href="../product/productDetail.jsp?productId=${item.productId}" class="cart-name"><c:out value="${item.name}"/></a>
 							<span class="muted"><fmt:formatNumber value="${item.price}" pattern="#,###"/>원</span>
 							<c:if test="${item.stock == 0}"><span class="warn-text">품절된 상품입니다. 삭제 후 주문해 주세요.</span></c:if>
 							<c:if test="${item.stock > 0 && item.overStock}"><span class="warn-text">재고 ${item.stock}개 남음. 수량을 줄여 주세요.</span></c:if>
@@ -142,13 +142,13 @@
 		<c:otherwise><p class="free-note">무료배송 조건(5만원 이상) 충족</p></c:otherwise>
 	</c:choose>
 	<div class="btn-row">
-		<a href="productList.jsp" class="btn btn-lg">계속 쇼핑하기</a>
+		<a href="../product/productList.jsp" class="btn btn-lg">계속 쇼핑하기</a>
 		<c:choose>
 			<c:when test="${stockProblem}">
 			<button type="button" class="btn btn-lg" disabled>재고 확인 필요</button>
 			</c:when>
 			<c:otherwise>
-			<a href="orderForm.jsp" class="btn btn-black btn-lg">${empty sessionScope.LOGIN ? '로그인하고 주문하기' : '주문하기'}</a>
+			<a href="../order/orderForm.jsp" class="btn btn-black btn-lg">${empty sessionScope.LOGIN ? '로그인하고 주문하기' : '주문하기'}</a>
 			</c:otherwise>
 		</c:choose>
 	</div>
@@ -157,6 +157,6 @@
 </div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="../common/footer.jsp" %>
 </body>
 </html>

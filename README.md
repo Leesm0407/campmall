@@ -47,14 +47,29 @@
 
 ## 폴더 구성
 
+화면(JSP)은 **기능별 폴더**로 나눠 두었습니다.
+
 ```
 campmall/
-├─ src/main/java/my/      자바 코드 (model, dao, util)
-├─ WebContents/           JSP 화면, css, images
-│  ├─ admin/              관리자 화면
-│  ├─ common/             헤더·푸터 등 공통 조각
+├─ src/main/java/my/
+│  ├─ model/              데이터를 담는 클래스 (Product, Cart, Purchase, PurchaseItem, User)
+│  ├─ dao/                DB 작업 (ProductDao, PurchaseDao, UserDao)
+│  ├─ util/               DB 연결(ConnectionProvider·DBCPInit·JdbcUtil), 비밀번호 해시(HashUtil), 사진 저장(UploadUtil)
+│  └─ ai/                 Ollama 호출(OllamaClient), AI 장비 추천(OllamaRecommend)
+├─ WebContents/
+│  ├─ index.jsp           /campmall/ 로 들어오면 main/main.jsp 로 보냄
+│  ├─ main/               메인 화면
+│  ├─ member/             회원: 가입(아이디 중복확인), 로그인, 로그아웃
+│  ├─ product/            상품: 목록(카테고리·정렬), 상세
+│  ├─ cart/               장바구니: 담기, 수량 변경, 삭제
+│  ├─ order/              주문: 주문서(주소 검색), 주문 처리, 주문 내역·상세, 취소
+│  ├─ inquiry/            1:1 문의 채팅 (chat.jsp 가 대화 저장·조회 담당)
+│  ├─ ai/                 AI 장비 추천
+│  ├─ admin/              관리자: 홈, 상품·주문·회원 관리, 1:1 문의 답변
+│  ├─ common/             여러 화면에서 include 하는 조각 (헤더, 푸터, 상품 카드, 로그인 확인, 안내창)
+│  ├─ css/ js/ images/    스타일, 자바스크립트, 그림
 │  └─ design/             Dreamweaver CS6용 HTML 디자인 파일 (README_드림위버.txt 참고)
-└─ db/                    schema.sql (테이블), seed.sql (예시 데이터)
+└─ db/                    schema.sql (테이블), seed.sql (예시 데이터), color.sql (기존 DB에 상품 색상 추가)
 ```
 
 ## 같이 수정하는 방법

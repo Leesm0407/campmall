@@ -63,7 +63,7 @@
 		<div class="admin-user">
 			<a href="productForm.jsp" class="btn btn-dark">상품 등록</a>
 			<span><b><c:out value="${sessionScope.NAME}"/></b>님</span>
-			<a href="../logout.jsp">로그아웃</a>
+			<a href="../member/logout.jsp">로그아웃</a>
 		</div>
 	</div>
 
@@ -104,7 +104,7 @@
 							<c:otherwise><span class="thumb"></span></c:otherwise>
 						</c:choose>
 					</td>
-					<td class="left"><a href="../productDetail.jsp?productId=${p.productId}" class="strong"><c:out value="${p.name}"/></a></td>
+					<td class="left"><a href="../product/productDetail.jsp?productId=${p.productId}" class="strong"><c:out value="${p.name}"/></a></td>
 					<td class="muted nowrap">${p.category}</td>
 					<td class="right nowrap"><fmt:formatNumber value="${p.price}" pattern="#,###"/>원</td>
 					<td class="nowrap">

@@ -7,7 +7,7 @@
 		if (request.getQueryString() != null) {
 			backUrl += "?" + request.getQueryString();
 		}
-		response.sendRedirect(request.getContextPath() + "/loginForm.jsp?returnUrl="
+		response.sendRedirect(request.getContextPath() + "/member/loginForm.jsp?returnUrl="
 				+ java.net.URLEncoder.encode(backUrl, "UTF-8"));
 		return;
 	}

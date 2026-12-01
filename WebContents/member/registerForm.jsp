@@ -6,12 +6,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>회원가입 | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body>
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <%-- 회원가입 폼 - CHAPTER10/register.jsp 방식 (아이디 중복 확인 팝업 + 비밀번호 규칙 검사) --%>
 <main class="join-wrap">
@@ -60,7 +60,7 @@
 	</div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="../common/footer.jsp" %>
 <script type="text/javascript">
 // 아이디 중복 확인 팝업 열기
 function winopen() {

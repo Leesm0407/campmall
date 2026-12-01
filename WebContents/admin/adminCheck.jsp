@@ -7,13 +7,13 @@
 		if (request.getQueryString() != null) {
 			backUrl += "?" + request.getQueryString();
 		}
-		response.sendRedirect(request.getContextPath() + "/loginForm.jsp?returnUrl="
+		response.sendRedirect(request.getContextPath() + "/member/loginForm.jsp?returnUrl="
 				+ java.net.URLEncoder.encode(backUrl, "UTF-8"));
 		return;
 	}
 	if (!"admin".equals(session.getAttribute("LOGIN"))) {
 		out.println("<script>alert('관리자만 볼 수 있는 화면이에요.'); location.href='"
-				+ request.getContextPath() + "/index.jsp';</script>");
+				+ request.getContextPath() + "/main/main.jsp';</script>");
 		return;
 	}
 %>

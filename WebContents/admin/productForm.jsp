@@ -42,7 +42,7 @@
 		<h1>${edit ? '상품 수정' : '상품 등록'}</h1>
 		<div class="admin-user">
 			<span><b><c:out value="${sessionScope.NAME}"/></b>님</span>
-			<a href="../logout.jsp">로그아웃</a>
+			<a href="../member/logout.jsp">로그아웃</a>
 		</div>
 	</div>
 

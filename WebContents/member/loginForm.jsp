@@ -3,7 +3,7 @@
 <%
 	// 이미 로그인했으면 메인으로
 	if (session.getAttribute("LOGIN") != null) {
-		response.sendRedirect("index.jsp");
+		response.sendRedirect("../main/main.jsp");
 		return;
 	}
 %>
@@ -13,12 +13,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>로그인 | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body>
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <%-- 로그인 폼 - CHAPTER10/loginForm.jsp 방식 (userId, password를 login.jsp로) --%>
 <main class="auth-wrap">
@@ -41,7 +41,7 @@
 	</div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="../common/footer.jsp" %>
 <script type="text/javascript">
 function checkLogin(frm) {
 	if (frm.userId.value.trim() == "" || frm.password.value == "") {

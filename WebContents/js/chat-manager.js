@@ -10,7 +10,7 @@ const statusElement = document.querySelector("#status");
 
 async function loadRooms() {
     const query = new URLSearchParams({ role: "manager", action: "rooms", room });
-    const response = await fetch("../chat.jsp?" + query);
+    const response = await fetch("../inquiry/chat.jsp?" + query);
     if (!response.ok) throw new Error("문의 목록을 불러오지 못했습니다.");
 
     const html = await response.text();
@@ -22,7 +22,7 @@ async function loadRooms() {
 
 async function loadMessages() {
     const query = new URLSearchParams({ role: "manager", action: "messages", room });
-    const response = await fetch("../chat.jsp?" + query);
+    const response = await fetch("../inquiry/chat.jsp?" + query);
     if (response.status === 404) throw new Error("문의 목록에서 고객을 다시 선택해 주세요.");
     if (!response.ok) throw new Error("대화를 불러오지 못했습니다.");
 
@@ -48,7 +48,7 @@ if (form) {
         sendButton.disabled = true;
         messageInput.readOnly = true;
         try {
-            const response = await fetch("../chat.jsp", {
+            const response = await fetch("../inquiry/chat.jsp", {
                 method: "POST",
                 body: new URLSearchParams({ role: "manager", action: "send", room, token, message })
             });

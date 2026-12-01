@@ -7,7 +7,7 @@
 	String msg = (String) request.getAttribute("msg");
 	String url = (String) request.getAttribute("url");
 	if (msg == null) msg = "잘못된 접근이에요.";
-	if (url == null) url = request.getContextPath() + "/index.jsp";
+	if (url == null) url = request.getContextPath() + "/main/main.jsp";
 %>
 <!DOCTYPE html>
 <html lang="ko">

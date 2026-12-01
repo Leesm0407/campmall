@@ -35,12 +35,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><c:out value="${p.name}"/> | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body>
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <main class="site-main">
 <div class="page detail-page">
@@ -56,16 +56,16 @@
 	<div class="detail-wrap">
 		<div class="product-photo detail-photo ${empty p.image ? 'empty' : ''}">
 			<c:if test="${not empty p.image}">
-			<img src="images/products/${p.image}" alt="<c:out value="${p.name}"/>" onerror="this.parentNode.classList.add('empty')">
+			<img src="../images/products/${p.image}" alt="<c:out value="${p.name}"/>" onerror="this.parentNode.classList.add('empty')">
 			</c:if>
-			<span class="no-photo"><img src="images/icons/no-photo.svg" width="110" height="110" alt=""><span>사진 준비 중</span></span>
+			<span class="no-photo"><img src="../images/icons/no-photo.svg" width="110" height="110" alt=""><span>사진 준비 중</span></span>
 			<span class="photo-badges">
 				<c:if test="${p.soldOut}"><span class="badge-stock out">품절</span></c:if>
 				<c:if test="${p.lowStock}"><span class="badge-stock low">품절 임박</span></c:if>
 			</span>
 		</div>
 
-		<form id="buyForm" name="buyForm" class="buy-box" action="cartAdd.jsp" method="post" data-price="${p.price}">
+		<form id="buyForm" name="buyForm" class="buy-box" action="../cart/cartAdd.jsp" method="post" data-price="${p.price}">
 			<input type="hidden" name="productId" value="${p.productId}">
 			<p class="detail-cat"><a href="${catUrl}">${p.category}</a></p>
 			<h1 class="detail-name"><c:out value="${p.name}"/></h1>
@@ -114,7 +114,7 @@
 				<button type="submit" name="mode" value="cart" class="btn btn-line" ${p.soldOut ? 'disabled' : ''}>장바구니</button>
 				<button type="submit" name="mode" value="buy" class="btn btn-black" ${p.soldOut ? 'disabled' : ''}>바로 구매</button>
 			</div>
-			<p class="ask-link"><a href="inquiry.jsp?productId=${p.productId}">이 상품 문의하기</a></p>
+			<p class="ask-link"><a href="../inquiry/inquiry.jsp?productId=${p.productId}">이 상품 문의하기</a></p>
 		</form>
 	</div>
 
@@ -125,7 +125,7 @@
 </div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
-<script src="js/product.js"></script>
+<%@ include file="../common/footer.jsp" %>
+<script src="../js/product.js"></script>
 </body>
 </html>

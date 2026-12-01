@@ -50,12 +50,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 장비 추천 | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body>
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
@@ -94,7 +94,7 @@
 		<h2 class="sub-title">추천 상품 <span class="count">${fn:length(picks)}개</span></h2>
 		<div class="product-grid">
 			<c:forEach var="p" items="${picks}">
-			<%@ include file="common/productCard.jsp" %>
+			<%@ include file="../common/productCard.jsp" %>
 			</c:forEach>
 		</div>
 	</section>
@@ -106,7 +106,7 @@
 </div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="../common/footer.jsp" %>
 <script>
 	// 질문 예시 버튼을 누르면 질문 칸에 넣는다
 	var examples = document.querySelectorAll("[data-q]");

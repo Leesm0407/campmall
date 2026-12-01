@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.sql.*,java.util.*,my.util.*,my.dao.*,my.model.*" %>
-<%@ include file="common/loginCheck.jsp" %>
+<%@ include file="../common/loginCheck.jsp" %>
 <%
 	// 주문 저장 - CHAPTER10/cartpurchase.jsp + purchase.jsp 방식
 	// 금액은 브라우저에서 보낸 값을 쓰지 않고 DB 가격으로 다시 계산한다.
@@ -8,7 +8,7 @@
 	request.setCharacterEncoding("utf-8");
 	String loginId = (String) session.getAttribute("LOGIN");
 	if (!"POST".equals(request.getMethod())) {
-		response.sendRedirect("cart.jsp");
+		response.sendRedirect("../cart/cart.jsp");
 		return;
 	}
 	String receiver = request.getParameter("receiver");
@@ -49,7 +49,7 @@
 				next = "myOrder.jsp";
 			} else if (cart == null || cart.isEmpty()) {
 				msg = "장바구니가 비어 있어요.";
-				next = "cart.jsp";
+				next = "../cart/cart.jsp";
 			} else {
 				session.removeAttribute("ORDER_TOKEN");
 				items.addAll(cart);
@@ -86,7 +86,7 @@
 			}
 			if (msg != null) {
 				conn.rollback();   // 이미 줄인 재고도 모두 되돌린다
-				next = "cart.jsp";
+				next = "../cart/cart.jsp";
 			} else {
 				int deliveryFee = Purchase.deliveryFeeOf(itemTotal);
 				Purchase purchase = new Purchase(loginId, receiver, phone, address, memo.isEmpty() ? null : memo,
@@ -102,7 +102,7 @@
 			e.printStackTrace();
 			JdbcUtil.rollback(conn);
 			msg = "주문을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.";
-			next = "cart.jsp";
+			next = "../cart/cart.jsp";
 		} finally {
 			JdbcUtil.close(conn);
 		}

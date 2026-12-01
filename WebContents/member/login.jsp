@@ -30,9 +30,9 @@
 		if (returnUrl != null && returnUrl.startsWith(request.getContextPath() + "/") && !returnUrl.startsWith("//")) {
 			response.sendRedirect(returnUrl);
 		} else if (member.getUserId().equals("admin")) {
-			response.sendRedirect("admin/index.jsp");
+			response.sendRedirect("../admin/index.jsp");
 		} else {
-			response.sendRedirect("index.jsp");
+			response.sendRedirect("../main/main.jsp");
 		}
 		return;
 	}

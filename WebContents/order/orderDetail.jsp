@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page import="java.sql.*,java.util.*,my.util.*,my.dao.*,my.model.*" %>
-<%@ include file="common/loginCheck.jsp" %>
+<%@ include file="../common/loginCheck.jsp" %>
 <%
 	// 주문 상세 - CHAPTER10/detail.jsp 흐름 (?purchaseId=). 본인 주문만 볼 수 있다
 	request.setCharacterEncoding("utf-8");
@@ -39,12 +39,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주문 상세 | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body>
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
@@ -71,10 +71,10 @@
 					<td class="col-info">
 						<div class="cart-product">
 							<c:choose>
-								<c:when test="${not empty item.image}"><img src="images/products/${item.image}" alt="" class="thumb" onerror="this.style.visibility='hidden'"></c:when>
+								<c:when test="${not empty item.image}"><img src="../images/products/${item.image}" alt="" class="thumb" onerror="this.style.visibility='hidden'"></c:when>
 								<c:otherwise><span class="thumb"></span></c:otherwise>
 							</c:choose>
-							<a href="productDetail.jsp?productId=${item.productId}" class="cart-name"><c:out value="${item.name}"/></a>
+							<a href="../product/productDetail.jsp?productId=${item.productId}" class="cart-name"><c:out value="${item.name}"/></a>
 						</div>
 					</td>
 					<td class="col-sub price-cell"><fmt:formatNumber value="${item.price}" pattern="#,###"/>원</td>
@@ -118,6 +118,6 @@
 </div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="../common/footer.jsp" %>
 </body>
 </html>

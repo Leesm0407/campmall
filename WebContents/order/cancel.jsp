@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.sql.*,java.util.*,my.util.*,my.dao.*,my.model.*" %>
-<%@ include file="common/loginCheck.jsp" %>
+<%@ include file="../common/loginCheck.jsp" %>
 <%
 	// 주문 취소 : 본인 주문이고 '주문 접수' 상태일 때만 '취소'로 바꾸고 재고를 되돌린다 (트랜잭션)
 	request.setCharacterEncoding("utf-8");

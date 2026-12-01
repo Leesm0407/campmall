@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page import="java.sql.*,java.util.*,my.util.*,my.dao.*,my.model.*" %>
-<%@ include file="common/loginCheck.jsp" %>
+<%@ include file="../common/loginCheck.jsp" %>
 <%
 	// 내 주문 내역 (?ordered= 방금 주문한 번호가 있으면 완료 안내를 보여준다)
 	request.setCharacterEncoding("utf-8");
@@ -31,12 +31,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주문 내역 | 모닥</title>
-<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="icon" type="image/png" href="../images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="../css/style.css?v=20261130b">
 </head>
 <body>
-<%@ include file="common/header.jsp" %>
+<%@ include file="../common/header.jsp" %>
 
 <main class="site-main">
 <div class="page">
@@ -59,7 +59,7 @@
 	<c:when test="${empty list}">
 	<div class="empty-box">
 		<p>주문 내역이 없습니다.</p>
-		<a href="productList.jsp" class="btn">쇼핑하러 가기</a>
+		<a href="../product/productList.jsp" class="btn">쇼핑하러 가기</a>
 	</div>
 	</c:when>
 	<c:otherwise>
@@ -104,6 +104,6 @@
 </div>
 </main>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="../common/footer.jsp" %>
 </body>
 </html>
