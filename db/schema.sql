@@ -22,7 +22,7 @@ CREATE TABLE user (
 -- 상품 : 기존 movie 테이블(movieId, title, maker, price, openDate, poster, freq) 형태
 CREATE TABLE product (
 	productId    INT AUTO_INCREMENT PRIMARY KEY,
-	name         VARCHAR(100) NOT NULL,         -- 상품 이름 (브랜드는 모두 가상)
+	name         VARCHAR(100) NOT NULL,         -- 상품 이름
 	category     VARCHAR(20)  NOT NULL,         -- 텐트·타프 / 침낭·매트 / 캠핑 가구 / 버너·조리 / 랜턴·조명
 	price        INT          NOT NULL,         -- 판매 가격(원)
 	stock        INT          NOT NULL DEFAULT 0,  -- 재고 (0이면 품절)

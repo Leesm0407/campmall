@@ -67,8 +67,18 @@ public class OllamaRecommend {
             ProductDao dao = new ProductDao();
             List<Product> list = dao.selectList(conn, null, null);
             for (Product p : list) {
-                String desc = p.getDescription() == null ? "" : p.getDescription().replace("\n", " ");
-                if (desc.length() > 300) desc = desc.substring(0, 300) + "...";
+                String desc = p.getDescription() == null ? "" : p.getDescription().replaceAll("\\s+", " ").trim();
+                // 상품이 많아지면 프롬프트가 모델이 한 번에 읽는 길이를 넘을 수 있으므로 설명은 앞 40자만 넣는다.
+                // 단, 색상으로 추천해야 하므로 '색상:' 문장은 잘라내지 않고 따로 붙인다.
+                String color = "";
+                int c = desc.indexOf("색상:");
+                if (c >= 0) {
+                    color = desc.substring(c);
+                    desc = desc.substring(0, c).trim();
+                }
+                if (desc.length() > 40) desc = desc.substring(0, 40) + "...";
+                if (color.length() > 60) color = color.substring(0, 60);
+                desc = (desc + " " + color).trim();
                 data.append(p.getProductId()).append(" | ").append(p.getName())
                     .append(" | ").append(p.getCategory())
                     .append(" | ").append(p.getPrice()).append("원")
