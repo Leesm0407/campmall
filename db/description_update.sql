@@ -9,6 +9,10 @@
 SET NAMES utf8mb4;
 USE campmall;
 
+-- 상품 이름 오타 수정 (템트 → 텐트)
+UPDATE product SET name = '스노우피크 리빙쉘 2026 EDITION 텐트'
+WHERE name = '스노우피크 리빙쉘 2026 EDITION 템트';
+
 -- 텐트·타프
 UPDATE product SET description = '앞뒤로 큰 출입문이 있는 4~5인용 돔 텐트입니다. 출입문에 메시 창이 있어 바람이 잘 통하고, 가족 캠핑에 알맞은 크기입니다. 색상: 옐로(노란색), 바닥은 네이비.'
 WHERE name = '돔 텐트 4~5인';
@@ -26,7 +30,7 @@ UPDATE product SET description = '넓은 그늘을 만들어 주는 대형 타�
 WHERE name = 'HD타프쉴드메베L (TP-511)';
 
 UPDATE product SET description = '거실 공간과 잠자는 공간을 한 번에 만드는 2인용 쉘 텐트입니다. 무게는 18kg이며, 앞쪽 출입문을 걷어 올리면 타프처럼 그늘을 만들 수 있습니다. 색상: 브라운(갈색).'
-WHERE name = '스노우피크 리빙쉘 2026 EDITION 템트';
+WHERE name = '스노우피크 리빙쉘 2026 EDITION 텐트';
 
 UPDATE product SET description = '펜타 타프와 짝을 이루는 1인용 이너 텐트로, 텐트만 단독으로 쳐도 됩니다. 앞문은 세로 지퍼로 나뉘고 메시 창으로 환기가 잘 되며, 레인 커버와 두랄루민 팩 6개가 들어 있습니다. 타프 폴은 별매입니다. 색상: 아이보리(밝은 베이지).'
 WHERE name = '스노우피크 펜타이즈 아이보리 (SDI-001-IV-US) 솔캠 타프 텐트';

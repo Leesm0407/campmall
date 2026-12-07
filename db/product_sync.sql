@@ -33,9 +33,9 @@ SELECT '스노우피크 그랜드오프톤 싱글1000 매트', '침낭·매트',
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM product WHERE name = '스노우피크 그랜드오프톤 싱글1000 매트');
 
 INSERT INTO product (name, category, price, stock, image, description, registerTime)
-SELECT '스노우피크 리빙쉘 2026 EDITION 템트', '텐트·타프', 1000000, 7, 'be743fb1071482bd58dc40f8521eebf81.jpg',
+SELECT '스노우피크 리빙쉘 2026 EDITION 텐트', '텐트·타프', 1000000, 7, 'be743fb1071482bd58dc40f8521eebf81.jpg',
  '거실 공간과 잠자는 공간을 한 번에 만드는 2인용 쉘 텐트입니다. 무게는 18kg이며, 앞쪽 출입문을 걷어 올리면 타프처럼 그늘을 만들 수 있습니다. 색상: 브라운(갈색).', '2026-11-30 13:06:59'
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM product WHERE name = '스노우피크 리빙쉘 2026 EDITION 템트');
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM product WHERE name IN ('스노우피크 리빙쉘 2026 EDITION 텐트', '스노우피크 리빙쉘 2026 EDITION 템트'));  -- 예전 이름(템트 오타)으로 이미 있어도 건너뜀
 
 INSERT INTO product (name, category, price, stock, image, description, registerTime)
 SELECT '노르디스크 아크틱 1400 침낭', '침낭·매트', 890000, 2, 'c6865f1234a00362e9a06961aab585ca.jpg',
