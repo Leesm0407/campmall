@@ -69,7 +69,7 @@ campmall/
 │  ├─ common/             여러 화면에서 include 하는 조각 (헤더, 푸터, 상품 카드, 로그인 확인, 안내창)
 │  ├─ css/ js/ images/    스타일, 자바스크립트, 그림
 │  └─ design/             Dreamweaver CS6용 HTML 디자인 파일 (README_드림위버.txt 참고)
-└─ db/                    schema.sql (테이블), seed.sql (예시 데이터), color.sql (기존 DB에 상품 색상 추가), product_add.sql (기존 DB에 상품 20개 추가), product_sync.sql (예전 DB에 1~28번 상품 최신화)
+└─ db/                    schema.sql (테이블), seed.sql (예시 데이터), color.sql (기존 DB에 상품 색상 추가), product_add.sql (기존 DB에 상품 20개 추가), product_sync.sql (예전 DB에 1~28번 상품 최신화), description_update.sql (기존 DB의 상품 설명 47개를 '~입니다' 체로 통일)
 ```
 
 ## 같이 수정하는 방법
