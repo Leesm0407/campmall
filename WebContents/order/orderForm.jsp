@@ -83,7 +83,8 @@
 		<ol class="steps" aria-label="주문 단계">
 			<li>01 장바구니</li>
 			<li class="on">02 주문서 작성</li>
-			<li>03 주문 완료</li>
+			<li>03 결제</li>
+			<li>04 주문 완료</li>
 		</ol>
 	</div>
 
@@ -168,12 +169,12 @@
 				<tr><th scope="row">배송비</th><td>${deliveryFee == 0 ? '무료' : ''}<c:if test="${deliveryFee > 0}"><fmt:formatNumber value="${deliveryFee}" pattern="#,###"/>원</c:if></td></tr>
 				<tr class="total"><th scope="row">최종 결제 금액</th><td><fmt:formatNumber value="${total}" pattern="#,###"/>원</td></tr>
 			</table>
-			<p class="form-note">결제 연동 없이 주문만 접수됩니다.</p>
+			<p class="form-note">다음 단계에서 토스페이먼츠 테스트 결제창으로 결제해요. 결제가 승인되면 주문이 저장돼요.</p>
 		</section>
 
 		<div class="btn-row">
 			<a href="../cart/cart.jsp" class="btn btn-lg">장바구니로 돌아가기</a>
-			<button type="submit" name="ok" class="btn btn-black btn-lg btn-wide"><fmt:formatNumber value="${total}" pattern="#,###"/>원 주문하기</button>
+			<button type="submit" name="ok" class="btn btn-black btn-lg btn-wide"><fmt:formatNumber value="${total}" pattern="#,###"/>원 결제하기</button>
 		</div>
 	</form>
 </div>
@@ -213,7 +214,7 @@ function checkOrder(frm) {
 		return false;
 	}
 	frm.ok.disabled = true;
-	frm.ok.textContent = "주문 중...";
+	frm.ok.textContent = "결제 준비 중...";
 	return true;
 }
 </script>

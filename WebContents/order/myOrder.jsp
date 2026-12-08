@@ -43,7 +43,7 @@
 	<c:if test="${ordered > 0}">
 	<div class="done-box">
 		<div>
-			<h2>주문이 완료되었습니다.</h2>
+			<h2>결제가 완료되어 주문이 접수되었습니다.</h2>
 			<p>주문 번호 <b>O-<fmt:formatNumber value="${ordered}" pattern="0000"/></b></p>
 		</div>
 		<a href="orderDetail.jsp?purchaseId=${ordered}" class="btn">주문 상세 보기</a>

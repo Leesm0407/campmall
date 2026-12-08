@@ -62,7 +62,8 @@
 		<ol class="steps" aria-label="주문 단계">
 			<li class="on">01 장바구니</li>
 			<li>02 주문서 작성</li>
-			<li>03 주문 완료</li>
+			<li>03 결제</li>
+			<li>04 주문 완료</li>
 		</ol>
 	</div>
 
