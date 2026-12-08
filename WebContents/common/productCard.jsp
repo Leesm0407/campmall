@@ -27,7 +27,7 @@
 					<form action="../cart/cartAdd.jsp" method="post">
 						<input type="hidden" name="productId" value="${p.productId}">
 						<input type="hidden" name="amount" value="1">
-						<button type="submit" class="btn btn-outline" aria-label="<c:out value="${p.name}"/> 장바구니에 담기">담기</button>
+						<button type="submit" class="btn btn-outline" aria-label="<c:out value="${p.name}"/> 장바구니에 담기">장바구니 담기</button>
 					</form>
 				</c:otherwise>
 			</c:choose>
