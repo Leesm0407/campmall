@@ -43,7 +43,7 @@
 		<a href="../order/orderForm.jsp" class="btn btn-lg">주문서로 돌아가기</a>
 		<button type="button" id="pay" class="btn btn-black btn-lg btn-wide"
 			data-key="${clientKey}" data-order="${pay.orderId}" data-amount="${pay.amount}"
-			data-name="<c:out value="${pay.orderName}"/>"><fmt:formatNumber value="${pay.amount}" pattern="#,###"/>원 카드 결제</button>
+			data-name="<c:out value="${pay.orderName}"/>"><fmt:formatNumber value="${pay.amount}" pattern="#,###"/>원 결제</button>
 	</div>
 </div>
 </main>
